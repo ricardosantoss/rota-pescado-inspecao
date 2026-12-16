@@ -1,0 +1,63 @@
+{
+ "uf": "AP",
+ "ano_final": 2025,
+ "anos": [
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "gerado_em": "2026-12-16",
+ "n_municipios": 16,
+ "n_nos": 16,
+ "pct_pares_osrm": 100.0,
+ "n_sif": 3,
+ "n_sie": 10,
+ "nos_externos": [],
+ "fontes": [
+  {
+   "dado": "Produção de peixe criado por município, 2015–2025",
+   "fonte": "IBGE, Pesquisa da Pecuária Municipal (tabela 3940)",
+   "url": "https://sidra.ibge.gov.br/tabela/3940"
+  },
+  {
+   "dado": "Estabelecimentos de pescado com SIF ativo",
+   "fonte": "MAPA, SIGSIF (dados abertos), consulta em 24/11/2026",
+   "url": "https://dados.agricultura.gov.br/dataset/062166e3-b515-4274-8e7d-68aadd64b820"
+  },
+  {
+   "dado": "Estabelecimentos de pescado com SIE",
+   "fonte": "Diagro, relação de estabelecimentos registrados no SIE (documento de 23/10/2024)",
+   "url": ""
+  },
+  {
+   "dado": "Tempos de viagem entre sedes municipais",
+   "fonte": "OSRM sobre o OpenStreetMap, calculado em 16/12/2026",
+   "url": "https://project-osrm.org"
+  },
+  {
+   "dado": "Pescadores profissionais registrados por município",
+   "fonte": "MPA, Registro Geral da Atividade Pesqueira (arquivo de 11/11/2026, só contagens)",
+   "url": "https://www.gov.br/mpa/pt-br/acesso-a-informacao/dados-abertos-2"
+  },
+  {
+   "dado": "Malha municipal",
+   "fonte": "geodata-br, a partir do IBGE",
+   "url": "https://github.com/tbrugz/geodata-br"
+  },
+  {
+   "dado": "Coordenadas das sedes",
+   "fonte": "kelvins/municipios-brasileiros",
+   "url": "https://github.com/kelvins/municipios-brasileiros"
+  }
+ ],
+ "sie_levantado": true,
+ "sie_orgao": "Diagro"
+}

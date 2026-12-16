@@ -192,7 +192,7 @@
 "municipio": "Goiânia",
 "uf": "GO",
 "desde": 2014,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -204,7 +204,7 @@
 "municipio": "Aparecida de Goiânia",
 "uf": "GO",
 "desde": 2003,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -216,7 +216,7 @@
 "municipio": "Itauçu",
 "uf": "GO",
 "desde": 2007,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -228,7 +228,7 @@
 "municipio": "Quirinópolis",
 "uf": "GO",
 "desde": 2010,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -240,7 +240,7 @@
 "municipio": "Anápolis",
 "uf": "GO",
 "desde": 2011,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -252,7 +252,7 @@
 "municipio": "Aparecida de Goiânia",
 "uf": "GO",
 "desde": 1999,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -264,7 +264,7 @@
 "municipio": "Goiânia",
 "uf": "GO",
 "desde": 2003,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -276,7 +276,7 @@
 "municipio": "Goiânia",
 "uf": "GO",
 "desde": 2005,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -288,7 +288,7 @@
 "municipio": "Guapó",
 "uf": "GO",
 "desde": 2005,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -300,7 +300,7 @@
 "municipio": "Aparecida de Goiânia",
 "uf": "GO",
 "desde": 2009,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -312,7 +312,7 @@
 "municipio": "Valparaíso de Goiás",
 "uf": "GO",
 "desde": 2014,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -324,7 +324,7 @@
 "municipio": "Bonfinópolis",
 "uf": "GO",
 "desde": 2013,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -336,7 +336,7 @@
 "municipio": "Terezópolis de Goiás",
 "uf": "GO",
 "desde": 2015,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -348,7 +348,7 @@
 "municipio": "Anápolis",
 "uf": "GO",
 "desde": 2015,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -360,7 +360,7 @@
 "municipio": "Uruaçu",
 "uf": "GO",
 "desde": 2015,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -372,7 +372,7 @@
 "municipio": "Itumbiara",
 "uf": "GO",
 "desde": 2017,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -384,10 +384,8 @@
 "municipio": "Iporá",
 "uf": "GO",
 "desde": null,
-"classe": "Entreposto Ou Abatedouro De Pescado",
-"avisos": [
-"número do SIE não informado no cadastro"
-]
+"classe": "Entreposto ou abatedouro de pescado",
+"avisos": []
 },
 {
 "tipo": "SIE",
@@ -398,7 +396,7 @@
 "municipio": "Goiânia",
 "uf": "GO",
 "desde": 2021,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -410,7 +408,7 @@
 "municipio": "Goiânia",
 "uf": "GO",
 "desde": 2017,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -422,7 +420,7 @@
 "municipio": "Pirenópolis",
 "uf": "GO",
 "desde": 2024,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -434,7 +432,7 @@
 "municipio": "Goiânia",
 "uf": "GO",
 "desde": 2016,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -446,19 +444,19 @@
 "municipio": "Goiânia",
 "uf": "GO",
 "desde": 2016,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
 "tipo": "SIE",
 "numero": "1636/21",
-"nome": "Proa Industria E Comercio Ltda Em Recuperacao Judicial",
+"nome": "PROA INDUSTRIA E COMERCIO LTDA Em Recuperacao Judicial",
 "fantasia": "",
 "cod": "5214606",
 "municipio": "Niquelândia",
 "uf": "GO",
 "desde": 2021,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": [
 "em recuperação judicial"
 ]
@@ -472,7 +470,7 @@
 "municipio": "Itumbiara",
 "uf": "GO",
 "desde": 2015,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -484,7 +482,7 @@
 "municipio": "Aparecida de Goiânia",
 "uf": "GO",
 "desde": 2020,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -496,7 +494,7 @@
 "municipio": "Aparecida de Goiânia",
 "uf": "GO",
 "desde": 2015,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -508,7 +506,7 @@
 "municipio": "Senador Canedo",
 "uf": "GO",
 "desde": 2017,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -520,7 +518,7 @@
 "municipio": "Goiânia",
 "uf": "GO",
 "desde": 2019,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": [
 "em recuperação judicial"
 ]
@@ -534,10 +532,8 @@
 "municipio": "Quirinópolis",
 "uf": "GO",
 "desde": null,
-"classe": "Entreposto Ou Abatedouro De Pescado",
-"avisos": [
-"número do SIE não informado no cadastro"
-]
+"classe": "Entreposto ou abatedouro de pescado",
+"avisos": []
 },
 {
 "tipo": "SIE",
@@ -548,7 +544,7 @@
 "municipio": "Goiânia",
 "uf": "GO",
 "desde": 2023,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 },
 {
@@ -560,7 +556,7 @@
 "municipio": "Goiânia",
 "uf": "GO",
 "desde": 1999,
-"classe": "Entreposto Ou Abatedouro De Pescado",
+"classe": "Entreposto ou abatedouro de pescado",
 "avisos": []
 }
 ]

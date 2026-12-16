@@ -14,7 +14,7 @@
   2024,
   2025
  ],
- "gerado_em": "2026-11-24",
+ "gerado_em": "2026-12-16",
  "n_municipios": 246,
  "n_nos": 255,
  "pct_pares_osrm": 100.0,
@@ -107,6 +107,11 @@
    "url": "https://project-osrm.org"
   },
   {
+   "dado": "Pescadores profissionais registrados por município",
+   "fonte": "MPA, Registro Geral da Atividade Pesqueira (arquivo de 11/11/2026, só contagens)",
+   "url": "https://www.gov.br/mpa/pt-br/acesso-a-informacao/dados-abertos-2"
+  },
+  {
    "dado": "Malha municipal",
    "fonte": "geodata-br, a partir do IBGE",
    "url": "https://github.com/tbrugz/geodata-br"
@@ -121,5 +126,7 @@
    "fonte": "MPA, tabulação da equipe do projeto Rota do Pescado",
    "url": ""
   }
- ]
+ ],
+ "sie_levantado": true,
+ "sie_orgao": "Agrodefesa"
 }

@@ -1,0 +1,160 @@
+[
+{
+"tipo": "SIF",
+"numero": "3259",
+"nome": "P. N. V. De Figueiredo Com. Ind. Import. E Exportao",
+"fantasia": "R P M Distribuidora",
+"cod": "1600501",
+"municipio": "Oiapoque",
+"uf": "AP",
+"desde": 2015,
+"classe": "P07 / Ep2 - Entreposto De Pescados",
+"avisos": []
+},
+{
+"tipo": "SIF",
+"numero": "1916",
+"nome": "Osvaldo Fortes Do Rego Neto Fortes Pescados Ltda",
+"fantasia": "Fortes Pescados",
+"cod": "1600204",
+"municipio": "Calçoene",
+"uf": "AP",
+"desde": 2003,
+"classe": "P07 / Ep2 - Entreposto De Pescados",
+"avisos": []
+},
+{
+"tipo": "SIF",
+"numero": "5382",
+"nome": "Fish Wey Ind Eireli",
+"fantasia": "Fish Way",
+"cod": "1600501",
+"municipio": "Oiapoque",
+"uf": "AP",
+"desde": 2022,
+"classe": "P07 / Ep2 - Entreposto De Pescados",
+"avisos": []
+},
+{
+"tipo": "SIE",
+"numero": "004",
+"nome": "D P Pereira",
+"fantasia": "Luniel Pescados",
+"cod": "1600303",
+"municipio": "Macapá",
+"uf": "AP",
+"desde": null,
+"classe": "Unidade de beneficiamento de pescado",
+"avisos": []
+},
+{
+"tipo": "SIE",
+"numero": "006",
+"nome": "T F de Melo ME",
+"fantasia": "Bom Pescado",
+"cod": "1600303",
+"municipio": "Macapá",
+"uf": "AP",
+"desde": 2017,
+"classe": "Unidade de beneficiamento de pescado",
+"avisos": []
+},
+{
+"tipo": "SIE",
+"numero": "007",
+"nome": "F Leal Ayres EPP",
+"fantasia": "T C Pescados",
+"cod": "1600600",
+"municipio": "Santana",
+"uf": "AP",
+"desde": 2019,
+"classe": "Unidade de beneficiamento de pescado",
+"avisos": []
+},
+{
+"tipo": "SIE",
+"numero": "008",
+"nome": "H Santos Freitas ME",
+"fantasia": "Rio Jordão",
+"cod": "1600303",
+"municipio": "Macapá",
+"uf": "AP",
+"desde": 2013,
+"classe": "Unidade de beneficiamento de pescado",
+"avisos": [
+"município não consta no cadastro; o endereço sugere Macapá"
+]
+},
+{
+"tipo": "SIE",
+"numero": "010",
+"nome": "Compesc Ind. Com. e Navegação Ltda",
+"fantasia": "Compesc",
+"cod": "1600501",
+"municipio": "Oiapoque",
+"uf": "AP",
+"desde": 2013,
+"classe": "Unidade de beneficiamento de pescado",
+"avisos": []
+},
+{
+"tipo": "SIE",
+"numero": "014",
+"nome": "Rei dos Reis Pescados",
+"fantasia": "Rei dos Reis",
+"cod": "1600204",
+"municipio": "Calçoene",
+"uf": "AP",
+"desde": null,
+"classe": "Unidade de beneficiamento de pescado",
+"avisos": []
+},
+{
+"tipo": "SIE",
+"numero": "015",
+"nome": "Du Norte Pescados",
+"fantasia": "C Norte Pescados",
+"cod": "1600501",
+"municipio": "Oiapoque",
+"uf": "AP",
+"desde": null,
+"classe": "Unidade de beneficiamento de pescado",
+"avisos": []
+},
+{
+"tipo": "SIE",
+"numero": "016",
+"nome": "J L da Costa EPP",
+"fantasia": "J L Pescados",
+"cod": "1600204",
+"municipio": "Calçoene",
+"uf": "AP",
+"desde": null,
+"classe": "Unidade de beneficiamento de pescado",
+"avisos": []
+},
+{
+"tipo": "SIE",
+"numero": "017",
+"nome": "A M M Pontes Ltda",
+"fantasia": "Marcomar",
+"cod": "1600105",
+"municipio": "Amapá",
+"uf": "AP",
+"desde": null,
+"classe": "Unidade de beneficiamento de pescado",
+"avisos": []
+},
+{
+"tipo": "SIE",
+"numero": "019",
+"nome": "Central Fish Comércio de Pescados Eireli",
+"fantasia": "Oiapoque Pescados",
+"cod": "1600501",
+"municipio": "Oiapoque",
+"uf": "AP",
+"desde": 2023,
+"classe": "Unidade de beneficiamento de pescado",
+"avisos": []
+}
+]

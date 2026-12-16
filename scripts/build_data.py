@@ -12,7 +12,8 @@ Entradas (pasta insumos/):
     insumos/<UF>/matriz_tempos_carro.csv        matriz de tempos (OSRM/OpenStreetMap), saída do notebook do artigo
     insumos/<UF>/base_municipal_2025.csv        base municipal (PPM 2025 etc.), saída do notebook do artigo
     insumos/<UF>/ppm_peixes_2015_2024.csv       série da PPM (peixes, t) por município
-    insumos/<UF>/sie_pescado_agrodefesa.csv     estabelecimentos de pescado com inspeção estadual (consulta LAI da Agrodefesa)
+    insumos/<UF>/sie_pescado_*.csv              estabelecimentos de pescado com inspeção estadual (opcional; ver ESTADOS abaixo)
+    insumos/<UF>/ppm_especies_2015_2025.csv     produção por espécie (opcional)
 
 Saídas (pasta data/<UF>/): municipios.geojson, municipios.json, estabelecimentos.json, matriz.json, meta.json
 Para outro estado, crie insumos/<UF>/ com os mesmos arquivos e rode o script com a sigla.
@@ -42,6 +43,22 @@ CESSOES = {"GO": {"Inaciolândia": (11, "São Simão"), "Minaçu": (9, "Cana Bra
                   "Itumbiara": (3, "Cachoeira Dourada, Itumbiara"), "Paranaiguara": (3, "São Simão"),
                   "Buriti Alegre": (2, "Itumbiara"), "Uruaçu": (2, "Serra da Mesa"), "Cavalcante": (1, "Cana Brava"),
                   "Cristalina": (1, "Queimado"), "Três Ranchos": (1, "Emborcação")}}
+
+
+# Configuração por estado: arquivo e fonte do SIE (None = SIE ainda não levantado) e textos de contexto.
+ESTADOS = {
+    "GO": {"sie_arquivo": "sie_pescado_agrodefesa.csv", "sie_orgao": "Agrodefesa",
+           "sie_fonte": {"dado": "Estabelecimentos de pescado com SIE", "fonte": "Agrodefesa, consulta pública (LAI), em 23/11/2026",
+                         "url": "https://sidago.agrodefesa.go.gov.br/site/adicionaisproprios/consultaslai/consultasie.php"},
+           "osrm_data": "22/11/2026"},
+    "AP": {"sie_arquivo": "sie_pescado_diagro.csv", "sie_orgao": "Diagro",
+           "sie_fonte": {"dado": "Estabelecimentos de pescado com SIE", "fonte": "Diagro, relação de estabelecimentos registrados no SIE (documento de 23/10/2024)",
+                         "url": ""},
+           "osrm_data": "16/12/2026"},
+    "RJ": {"sie_arquivo": None, "sie_orgao": None,
+           "sie_fonte": None, "osrm_data": "16/12/2026"},
+}
+CFG = ESTADOS[UF]
 
 
 def norm(v):
@@ -81,8 +98,9 @@ base = pd.read_csv(INS_UF / "base_municipal_2025.csv", dtype={"cod_mun": str})
 ano_final = 2025
 serie = pd.read_csv(INS_UF / "ppm_peixes_2015_2024.csv", dtype={"cod_mun": str})
 serie = serie.pivot(index="cod_mun", columns="ano", values="producao_t")
-serie[ano_final] = base.set_index("cod_mun")["producao_t"]
-serie = serie.reindex(base.cod_mun).fillna(0)
+serie = serie.reindex(base.cod_mun)
+serie[ano_final] = base.set_index("cod_mun")["producao_t"]   # depois do reindex: inclui quem só produziu no último ano
+serie = serie.fillna(0)
 anos = sorted(int(a) for a in serie.columns)
 
 muns = []
@@ -105,7 +123,7 @@ json.dump({"anos": anos, "municipios": muns}, open(OUT / "municipios.json", "w")
 # ---------------------------------------------------------------------------
 arq_esp = INS_UF / "ppm_especies_2015_2025.csv"
 if arq_esp.exists():
-    nomes = dict(json.load(open(INS / "ppm_especies_nomes.json")))
+    nomes = {int(k): v for k, v in json.load(open(INS / "ppm_especies_nomes.json"))}
     e = pd.read_csv(arq_esp, dtype={"cod_mun": str})
     q = e[e.variavel == 4146].copy()
     q["t"] = q.valor / 1000
@@ -135,25 +153,34 @@ for s in json.load(open(INS / "sif_pescado_brasil.json")):
     avisos = []
     if "RECUPERACAO JUDICIAL" in s["razao"].upper():
         avisos.append("em recuperação judicial")
+    if "FALIDA" in s["razao"].upper():
+        avisos.append("consta como falida no cadastro do SIF")
     if "RANARIO" in norm(s["razao"]) or "RANA" in s.get("fantasia", "").upper()[:4]:
         avisos.append("ranário (abate de rãs, classificado como pescado)")
     est.append({"tipo": "SIF", "numero": s["sif"], "nome": s["razao"].title(), "fantasia": (s.get("fantasia") or "").strip(" -").title(),
                 "cod": cod, "municipio": pos.loc[cod, "nome"], "uf": s["uf"], "desde": int(desde) if desde else None,
                 "classe": classes, "avisos": avisos})
 
-sie = pd.read_csv(INS_UF / "sie_pescado_agrodefesa.csv", dtype=str)
-for r in sie.itertuples():
-    cod = cod_por_nome.get((UF, norm(r.municipio)))
-    mm = re.search(r"/(\d{2})$", r.numero_sie.strip())
-    desde = (1900 + int(mm.group(1)) if int(mm.group(1)) > 50 else 2000 + int(mm.group(1))) if mm else None
-    avisos = []
-    if "RECUPERACAO JUDICIAL" in r.razao_social.upper():
-        avisos.append("em recuperação judicial")
-    if not mm:
-        avisos.append("número do SIE não informado no cadastro")
-    est.append({"tipo": "SIE", "numero": r.numero_sie.strip(), "nome": r.razao_social.title(), "fantasia": "",
-                "cod": cod, "municipio": r.municipio, "uf": UF, "desde": desde,
-                "classe": r.classificacao.replace("SIE - ", "").title(), "avisos": avisos})
+if CFG["sie_arquivo"]:
+    sie = pd.read_csv(INS_UF / CFG["sie_arquivo"], dtype=str).fillna("")
+    for r in sie.to_dict("records"):
+        cod = cod_por_nome.get((UF, norm(r["municipio"])))
+        num = r["numero_sie"].strip()
+        mm = re.search(r"/(\d{2})$", num)
+        if r.get("desde"):
+            desde = int(r["desde"])
+        else:
+            desde = (1900 + int(mm.group(1)) if int(mm.group(1)) > 50 else 2000 + int(mm.group(1))) if mm else None
+        avisos = []
+        if "RECUPERACAO JUDICIAL" in r["razao_social"].upper():
+            avisos.append("em recuperação judicial")
+        if not num:
+            avisos.append("número do SIE não informado no cadastro")
+        if r.get("aviso"):
+            avisos.append(r["aviso"])
+        est.append({"tipo": "SIE", "numero": num, "nome": r["razao_social"].title() if r["razao_social"].isupper() else r["razao_social"],
+                    "fantasia": r.get("nome_fantasia", ""), "cod": cod, "municipio": r["municipio"], "uf": UF, "desde": desde,
+                    "classe": r["classificacao"].replace("SIE - ", "").capitalize(), "avisos": avisos})
 json.dump(est, open(OUT / "estabelecimentos.json", "w"), ensure_ascii=False, indent=0)
 
 # ---------------------------------------------------------------------------
@@ -184,12 +211,14 @@ meta = {
     "fontes": [
         {"dado": "Produção de peixe criado por município, 2015–2025", "fonte": "IBGE, Pesquisa da Pecuária Municipal (tabela 3940)", "url": "https://sidra.ibge.gov.br/tabela/3940"},
         {"dado": "Estabelecimentos de pescado com SIF ativo", "fonte": "MAPA, SIGSIF (dados abertos), consulta em 24/11/2026", "url": "https://dados.agricultura.gov.br/dataset/062166e3-b515-4274-8e7d-68aadd64b820"},
-        {"dado": "Estabelecimentos de pescado com SIE", "fonte": "Agrodefesa, consulta pública (LAI), em 23/11/2026", "url": "https://sidago.agrodefesa.go.gov.br/site/adicionaisproprios/consultaslai/consultasie.php"},
-        {"dado": "Tempos de viagem entre sedes municipais", "fonte": "OSRM sobre o OpenStreetMap, calculado em 22/11/2026", "url": "https://project-osrm.org"},
+        *([CFG["sie_fonte"]] if CFG["sie_fonte"] else []),
+        {"dado": "Tempos de viagem entre sedes municipais", "fonte": f"OSRM sobre o OpenStreetMap, calculado em {CFG['osrm_data']}", "url": "https://project-osrm.org"},
+        {"dado": "Pescadores profissionais registrados por município", "fonte": "MPA, Registro Geral da Atividade Pesqueira (arquivo de 11/11/2026, só contagens)", "url": "https://www.gov.br/mpa/pt-br/acesso-a-informacao/dados-abertos-2"},
         {"dado": "Malha municipal", "fonte": "geodata-br, a partir do IBGE", "url": "https://github.com/tbrugz/geodata-br"},
         {"dado": "Coordenadas das sedes", "fonte": "kelvins/municipios-brasileiros", "url": "https://github.com/kelvins/municipios-brasileiros"},
-        {"dado": "Cessões em águas da União", "fonte": "MPA, tabulação da equipe do projeto Rota do Pescado", "url": ""},
+        *([{"dado": "Cessões em águas da União", "fonte": "MPA, tabulação da equipe do projeto Rota do Pescado", "url": ""}] if UF in CESSOES else []),
     ],
+    "sie_levantado": bool(CFG["sie_arquivo"]), "sie_orgao": CFG["sie_orgao"],
 }
 json.dump(meta, open(OUT / "meta.json", "w"), ensure_ascii=False, indent=1)
 

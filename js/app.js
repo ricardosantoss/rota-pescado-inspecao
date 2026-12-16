@@ -4,6 +4,7 @@
 const ESTADOS_URL = "data/estados.json";
 const CAPTURA_URL = "data/captura_mpa_2025.json";
 let CAP = null;       // pesca de captura do MPA por estado (contexto, fora do cálculo)
+let ESTADOS = [];     // lista de data/estados.json
 const OSRM_ROTA = "https://router.project-osrm.org/route/v1/driving/";
 const FAIXAS = [1, 2, 3, 4];
 const CORES_T = ["--t0", "--t1", "--t2", "--t3", "--t4"].map((v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
@@ -19,6 +20,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 // ---------------------------------------------------------------------------
 const S = {
   uf: "GO", camada: "AMBOS", T: 2, ano: 2025, fator: 1.2,
+  peso: "",           // o que a cobertura conta: "prod" (peixe criado, PPM) ou "pesc" (pescadores registrados); "" = padrão do estado
   esp: "",            // espécie escolhida ("" = todas)
   sim: [],            // códigos de municípios com unidades hipotéticas
   simulando: false,
@@ -66,6 +68,13 @@ const serieProd = (m) => { const k = idxEsp(); return k < 0 ? m.prod : (serieEsp
 const prodAno = (m, ano = S.ano) => serieProd(m)[D.anos.indexOf(ano)] ?? 0;
 const nomeEspCurto = (nome) => nome.split(",")[0];
 const rotProd = () => { const k = idxEsp(); return k < 0 ? "peixe criado" : nomeEspCurto(D.esp.especies[k].nome).toLowerCase(); };
+const porPesc = () => S.peso === "pesc";
+const pesoDe = (m) => (porPesc() ? m.pescadores : prodAno(m));
+const fmtPesc = (v) => `${fmtInt.format(v)} pescador${Math.round(v) === 1 ? "" : "es"}`;
+const fmtPeso = (v) => (porPesc() ? fmtPesc(v) : fmtT(v));
+const rotPeso = () => (porPesc() ? "pescadores registrados" : rotProd());
+const sieOk = () => D.meta.sie_levantado !== false;
+const infoEstado = () => ESTADOS.find((e) => e.uf === S.uf) ?? {};
 
 function prepararEspecies() {
   const bloco = $("#bloco-especie"), sel = $("#sel-esp");
@@ -117,7 +126,7 @@ function calcular() {
   const ativos = estAtivos();
   const nosBase = new Set(ativos.map((e) => e.cod));
   const nos = new Set([...nosBase, ...S.sim]);
-  const pesos = D.muns.map((m) => prodAno(m));
+  const pesos = D.muns.map((m) => pesoDe(m));
   const ts = tempos(nos);
   const tsBase = S.sim.length ? tempos(nosBase) : ts;
   const tsSIF = tempos(new Set(estAtivos("SIF").map((e) => e.cod)));
@@ -199,14 +208,14 @@ function atualizarMapa() {
     const m = D.porCod.get(cod);
     lyr.setStyle({ fillColor: corTempo(t), weight: S.sel === cod ? 2.5 : 0.6, color: S.sel === cod ? "#1d2422" : "#ffffff" });
     lyr.unbindTooltip();
-    if (m) lyr.bindTooltip(`<b>${esc(m.nome)}</b><br>${fmtT(prodAno(m))} de ${rotProd()} em ${S.ano}<br>${fmtH(t)} até a inspeção ${rotCamada[S.camada]}`, { sticky: true, className: "tt" });
+    if (m) lyr.bindTooltip(`<b>${esc(m.nome)}</b><br>${fmtT(prodAno(m))} de ${rotProd()} em ${S.ano}<br>${fmtPesc(m.pescadores)} registrados<br>${fmtH(t)} até a inspeção ${rotCamada[S.camada]}`, { sticky: true, className: "tt" });
   });
 
   // círculos de produção
   camadaProd.clearLayers();
-  const pmax = Math.max(...D.muns.map((m) => prodAno(m)), 1);
-  D.muns.filter((m) => prodAno(m) > 0).sort((a, b) => prodAno(b) - prodAno(a)).forEach((m) => {
-    L.circleMarker([m.lat, m.lon], { radius: 2 + 22 * Math.sqrt(prodAno(m) / pmax), color: "#1d2422", weight: 1.2, fill: false, interactive: false }).addTo(camadaProd);
+  const pmax = Math.max(...D.muns.map((m) => pesoDe(m)), 1);
+  D.muns.filter((m) => pesoDe(m) > 0).sort((a, b) => pesoDe(b) - pesoDe(a)).forEach((m) => {
+    L.circleMarker([m.lat, m.lon], { radius: 2 + 22 * Math.sqrt(pesoDe(m) / pmax), color: "#1d2422", weight: 1.2, fill: false, interactive: false }).addTo(camadaProd);
   });
 
   // estabelecimentos (um marcador por município e tipo)
@@ -257,7 +266,7 @@ function desenharLegenda() {
       ${S.camada !== "SIE" ? '<div class="item"><span class="marc-leg sif"></span> estabelecimento com SIF (federal)</div>' : ""}
       ${S.camada !== "SIF" ? '<div class="item"><span class="marc-leg sie"></span> estabelecimento com SIE (estadual)</div>' : ""}
       ${S.sim.length ? '<div class="item"><span class="marc-leg sim"></span> unidade hipotética</div>' : ""}
-      <div class="item"><span class="marc-leg prod"></span> produção de ${rotProd()} em ${S.ano}</div>
+      <div class="item"><span class="marc-leg prod"></span> ${porPesc() ? "pescadores registrados" : `produção de ${rotProd()} em ${S.ano}`}</div>
     </div>`;
 }
 
@@ -268,7 +277,10 @@ function atualizarKPIs() {
   const { ts, tsBase, pesos } = calc;
   const cob = cobertura(ts, pesos, S.T);
   $("#kpi-cob").textContent = `${fmt1.format(cob)}%`;
-  $("#kpi-cob-rot").textContent = `da produção de ${rotProd()} de ${S.ano} a até ${fmtH(S.T).replace(" 00", "")} de uma inspeção ${rotCamada[S.camada]}`;
+  $("#kpi-cob-rot").textContent = porPesc()
+    ? `dos pescadores registrados moram em município a até ${fmtH(S.T).replace(" 00", "")} de uma inspeção ${rotCamada[S.camada]} (${S.ano})`
+    : `da produção de ${rotProd()} de ${S.ano} a até ${fmtH(S.T).replace(" 00", "")} de uma inspeção ${rotCamada[S.camada]}`;
+  $("#kpi-tmed-rot").textContent = porPesc() ? "Tempo médio de um pescador registrado até a inspeção" : "Tempo médio de uma tonelada até a inspeção";
   if (S.sim.length) {
     const d = cob - cobertura(tsBase, pesos, S.T);
     $("#kpi-cob-delta").textContent = `${d >= 0 ? "+" : ""}${fmt1.format(d)} pontos com ${S.sim.length} unidade${S.sim.length > 1 ? "s" : ""} hipotética${S.sim.length > 1 ? "s" : ""}`;
@@ -276,17 +288,21 @@ function atualizarKPIs() {
   $("#kpi-tmed").textContent = fmtH(tempoMedio(ts, pesos));
   let desc = 0;
   ts.forEach((x, k) => { if (x.t > S.T) desc += pesos[k]; });
-  $("#kpi-desc").textContent = fmtT(desc);
-  $("#kpi-desc-rot").textContent = `${rotProd().charAt(0).toUpperCase()}${rotProd().slice(1)} a mais de ${fmtH(S.T).replace(" 00", "")} da inspeção`;
+  $("#kpi-desc").textContent = porPesc() ? fmtInt.format(desc) : fmtT(desc);
+  $("#kpi-desc-rot").textContent = `${rotPeso().charAt(0).toUpperCase()}${rotPeso().slice(1)} a mais de ${fmtH(S.T).replace(" 00", "")} da inspeção`;
+  $("#ajuda-curva").textContent = `Parte ${porPesc() ? "dos pescadores registrados" : "da produção"} do estado a até X horas de uma inspeção. A linha vertical é o limite escolhido.`;
   const nSIF = calc.ativos.filter((e) => e.tipo === "SIF").length, nSIE = calc.ativos.filter((e) => e.tipo === "SIE").length;
   $("#kpi-est").textContent = fmtInt.format(calc.ativos.length);
   $("#kpi-est").title = `${nSIF} com SIF, ${nSIE} com SIE`;
   const ajuda = {
     SIF: "Inspeção federal: permite vender para todo o Brasil e exportar. Inclui SIF de estados vizinhos.",
-    SIE: "Inspeção estadual (Agrodefesa): permite vender só dentro do estado.",
+    SIE: `Inspeção estadual${D.meta.sie_orgao ? ` (${D.meta.sie_orgao})` : ""}: permite vender só dentro do estado.`,
     AMBOS: "Qualquer inspeção, federal ou estadual: o acesso a algum frigorífico inspecionado.",
   };
   $("#ajuda-camada").textContent = ajuda[S.camada];
+  $("#ajuda-peso").textContent = porPesc()
+    ? "Cada município pesa pelo número de pescadores profissionais registrados no MPA (cadastro atual, igual em todos os anos)."
+    : "Cada município pesa pela produção de peixe criado no ano (PPM/IBGE). Não inclui a pesca de captura.";
 }
 
 function desenharCurva() {
@@ -402,14 +418,14 @@ function desenharFicha() {
     <div class="sub">Região de ${esc(m.regiao)}${m.reservatorio ? `. Reservatório ${esc(m.reservatorio)} (${m.cessoes} cess${m.cessoes > 1 ? "ões" : "ão"} em águas da União)` : ""}</div>
     <div class="grade">
       <div><span>${S.esp ? esc(nomeEspCurto(D.esp.especies[idxEsp()].nome)) : "Peixe criado"} em ${S.ano}</span><b>${fmtT(p)}</b></div>
-      <div><span>Parte do estado</span><b>${tot ? fmtPct((p / tot) * 100) : "0%"}</b></div>
+      <div><span>Parte do estado${porPesc() ? " (pescadores)" : ""}</span><b>${tot ? fmtPct((calc.pesos[k] / tot) * 100) : "0%"}</b></div>
       <div><span>Espécie principal (${S.ano})</span><b>${principal(m)}</b></div>
       <div><span>Pescadores registrados</span><b>${fmtInt.format(m.pescadores)}</b></div>
     </div>
     <div class="spark">${sparkline(m)}</div>
     ${listaEspecies(m)}
     <h4>Inspeção mais próxima (${S.ano})</h4>
-    <div class="mais-prox">${cartao("SIF", sif)}${cartao("SIE", sie)}</div>
+    <div class="mais-prox">${cartao("SIF", sif)}${sieOk() ? cartao("SIE", sie) : `<div class="cartao"><div class="tipo sie">SIE</div><div class="tempo">—</div><div class="onde">cadastro ainda não levantado</div></div>`}</div>
     <p class="nota">Na camada escolhida (${rotCamada[S.camada]}${S.sim.length ? " + hipotéticas" : ""}): <b>${fmtH(t)}</b>, ${classe}.</p>
     <h4>Estabelecimentos mais perto</h4>
     <ul class="lista-est">${lista}</ul>
@@ -447,15 +463,16 @@ function desenharSim() {
 // ---------------------------------------------------------------------------
 // Tabela
 // ---------------------------------------------------------------------------
-function pilula(t) {
+function pilula(t, ok = true) {
+  if (!ok) return `<span class="pilula" style="background:${COR_SEM};color:#1d2422">—</span>`;
   const c = corTempo(t);
   const claro = c === CORES_T[1] || c === CORES_T[2] || c === COR_SEM;
   return `<span class="pilula" style="background:${c};color:${claro ? "#1d2422" : "#fff"}">${fmtH(t)}</span>`;
 }
 
 function linhasTabela() {
-  return D.muns.map((m, k) => ({ m, nome: m.nome, regiao: m.regiao, prod: prodAno(m), tSIF: calc.tsSIF[k].t, tSIE: calc.tsSIE[k].t, t: calc.ts[k].t }))
-    .filter((r) => r.prod > 0 || r.m.cod === S.sel)
+  return D.muns.map((m, k) => ({ m, nome: m.nome, regiao: m.regiao, prod: prodAno(m), pesc: m.pescadores, tSIF: calc.tsSIF[k].t, tSIE: calc.tsSIE[k].t, t: calc.ts[k].t }))
+    .filter((r) => (porPesc() ? r.pesc > 0 : r.prod > 0) || r.m.cod === S.sel)
     .filter((r) => !S.busca || r.nome.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(S.busca));
 }
 
@@ -464,7 +481,9 @@ function desenharTabela() {
   const rows = linhasTabela().sort((a, b) => (typeof a[k] === "string" ? a[k].localeCompare(b[k], "pt") : a[k] - b[k]) * dir);
   $("#tabela tbody").innerHTML = rows.map((r) => `<tr data-cod="${r.m.cod}" class="${r.m.cod === S.sel ? "sel" : ""}">
     <td>${esc(r.nome)}</td><td>${esc(r.regiao)}</td><td class="n">${r.prod < 1 && r.prod > 0 ? fmtT(r.prod) : fmtInt.format(r.prod)}</td>
-    <td class="n">${pilula(r.tSIF)}</td><td class="n">${pilula(r.tSIE)}</td><td class="n">${pilula(r.t)}</td></tr>`).join("");
+    <td class="n">${fmtInt.format(r.pesc)}</td>
+    <td class="n">${pilula(r.tSIF)}</td><td class="n">${pilula(r.tSIE, sieOk())}</td><td class="n">${pilula(r.t)}</td></tr>`).join("");
+  $("#tabela-titulo").textContent = porPesc() ? "Municípios com pescadores registrados" : "Municípios produtores";
   document.querySelectorAll("#tabela th").forEach((th) => th.classList.toggle("ord-asc", th.dataset.k === k && dir > 0));
   document.querySelectorAll("#tabela th").forEach((th) => th.classList.toggle("ord-desc", th.dataset.k === k && dir < 0));
   $("#tabela").querySelector("thead th[data-k=prod]").textContent = S.esp ? `${nomeEspCurto(D.esp.especies[idxEsp()].nome)} (t)` : "Produção (t)";
@@ -472,12 +491,13 @@ function desenharTabela() {
 }
 
 function baixarCSV() {
-  const cab = ["codigo_ibge", "municipio", "regiao_imediata", `producao_t_${S.ano}${S.esp ? "_" + nomeEspCurto(D.esp.especies[idxEsp()].nome).toLowerCase() : ""}`, "horas_ate_SIF", "horas_ate_SIE", "horas_ate_inspecao_camada", "camada", "fator_caminhao"];
-  const linhas = D.muns.map((m, k) => [m.cod, m.nome, m.regiao, prodAno(m).toFixed(2), calc.tsSIF[k].t.toFixed(2), calc.tsSIE[k].t.toFixed(2), calc.ts[k].t.toFixed(2), S.camada, S.fator]);
+  const cab = ["codigo_ibge", "municipio", "regiao_imediata", `producao_t_${S.ano}${S.esp ? "_" + nomeEspCurto(D.esp.especies[idxEsp()].nome).toLowerCase() : ""}`, "pescadores_registrados", "horas_ate_SIF", "horas_ate_SIE", "horas_ate_inspecao_camada", "camada", "peso", "fator_caminhao"];
+  const h = (t) => (isFinite(t) ? t.toFixed(2) : "");
+  const linhas = D.muns.map((m, k) => [m.cod, m.nome, m.regiao, prodAno(m).toFixed(2), m.pescadores, h(calc.tsSIF[k].t), sieOk() ? h(calc.tsSIE[k].t) : "", h(calc.ts[k].t), S.camada, S.peso, S.fator]);
   const csv = [cab, ...linhas].map((l) => l.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
-  a.download = `acesso_inspecao_${S.uf}_${S.ano}_${S.camada}${S.esp ? "_especie" + S.esp : ""}.csv`;
+  a.download = `acesso_inspecao_${S.uf}_${S.ano}_${S.camada}_${S.peso}${S.esp ? "_especie" + S.esp : ""}.csv`;
   a.click();
 }
 
@@ -485,31 +505,41 @@ function baixarCSV() {
 // "Sobre os dados"
 // ---------------------------------------------------------------------------
 function desenharSobre() {
+  const info = infoEstado();
+  const cap = CAP?.estados?.[S.uf];
   const fontes = CAP ? [...D.meta.fontes, { dado: `Pesca de captura por estado, ${CAP.ano}`, fonte: `${CAP.fonte}, acesso em ${CAP.acesso}`, url: CAP.url }] : D.meta.fontes;
   const f = fontes.map((x) => `<tr><td>${esc(x.dado)}</td><td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.fonte)}</a>` : esc(x.fonte)}</td></tr>`).join("");
+  const anoSIE = S.uf === "GO"
+    ? "no SIE, o ano vem do número (ex.: 1490/<b>15</b> = 2015)"
+    : S.uf === "AP" ? "no SIE do Amapá, do ano do processo de registro, quando a relação da Diagro informa" : "";
   $("#sobre-conteudo").innerHTML = `
     <h3>Sobre os dados e o método</h3>
-    <p>O mapa mostra quanto tempo de estrada separa cada município do estabelecimento de pescado inspecionado mais próximo, e quanto da produção de peixe criado (PPM/IBGE) fica a até um limite de horas. Tudo é calculado no seu navegador a partir de dados públicos.</p>
+    <p>O mapa mostra quanto tempo de estrada separa cada município do estabelecimento de pescado inspecionado mais próximo, e quanto da produção de peixe criado (PPM/IBGE), ou dos pescadores registrados (MPA), fica a até um limite de horas. Tudo é calculado no seu navegador a partir de dados públicos.</p>
     <h4>Inspeção federal e estadual</h4>
-    <p>O <b>SIF</b> (Serviço de Inspeção Federal, MAPA) permite vender para todo o país e exportar. O <b>SIE</b> (Agrodefesa, em Goiás) permite vender só dentro do estado, salvo adesão ao SISBI-POA. A inspeção municipal (SIM) não está incluída.</p>
+    <p>O <b>SIF</b> (Serviço de Inspeção Federal, MAPA) permite vender para todo o país e exportar. O <b>SIE</b> (${esc(D.meta.sie_orgao ?? "serviço estadual")}) permite vender só dentro do estado, salvo adesão ao SISBI-POA. A inspeção municipal (SIM) não está incluída.${sieOk() ? "" : " O cadastro do SIE deste estado ainda não foi levantado; por isso só a camada federal está disponível."}</p>
+    <h4>Peixe criado ou pescadores</h4>
+    <p>A cobertura pode contar a <b>produção de peixe criado</b> (PPM/IBGE, aquicultura) ou os <b>pescadores profissionais registrados</b> no MPA. Em Goiás a criação domina; no Amapá e no Rio de Janeiro o pescado vem sobretudo da pesca de captura, que não tem dado por município, e o número de pescadores é o melhor indicador municipal disponível. O registro é um cadastro administrativo: não garante que a pessoa esteja pescando, e não mede quanto ela pesca.</p>
     <h4>Como o tempo é calculado</h4>
     <ul>
       <li>Cada município é representado pela sua sede. Os tempos entre sedes vêm do OSRM sobre o mapa do OpenStreetMap (${fmt1.format(D.meta.pct_pares_osrm)}% dos pares com rota), multiplicados pelo fator de caminhão escolhido.</li>
-      <li>SIF de outros estados a até 250 km entram na conta: para alguns municípios goianos, o SIF mais próximo fica no DF ou no Mato Grosso do Sul.</li>
+      <li>SIF de outros estados a até 250 km entram na conta. ${esc(info.vizinhos ?? "")}</li>
+      ${S.uf === "AP" ? "<li>O transporte por barco não entra: o tempo é só de estrada. Para quem desembarca no porto de Santana ou nas comunidades ribeirinhas, o tempo real pode ser bem diferente.</li>" : ""}
       <li>"Ver rota" consulta o OSRM na hora só para desenhar o caminho; o tempo mostrado é o da matriz.</li>
     </ul>
     <h4>Linha do tempo</h4>
-    <p>A produção é a de cada ano da PPM. Um estabelecimento entra no mapa a partir do ano em que foi registrado: no SIE, o ano vem do número (ex.: 1490/<b>15</b> = 2015); no SIF, da data de reserva do número no SIGSIF, a mais antiga disponível. Estabelecimentos sem data entram em todos os anos. Fechamentos passados não aparecem, porque os cadastros só listam quem está ativo hoje.</p>
+    <p>A produção é a de cada ano da PPM. Um estabelecimento entra no mapa a partir do ano em que foi registrado: ${anoSIE ? anoSIE + "; " : ""}no SIF, da data de reserva do número no SIGSIF, a mais antiga disponível. Estabelecimentos sem data entram em todos os anos. Fechamentos passados não aparecem, porque os cadastros só listam quem está ativo hoje. O número de pescadores é o do cadastro atual e não muda com o ano.</p>
     <h4>Espécies</h4>
-    <p>A produção por espécie é a da PPM/IBGE (tabela 3940), que agrupa algumas espécies: por exemplo, "Pintado, cachara, cachapira e pintachara, surubim" e "Pacu e patinga" (onde costuma entrar o pacu-caranha). Ao escolher uma espécie, o mapa, os números, a curva e a tabela passam a usar só a produção dela.</p>
+    <p>A produção por espécie é a da PPM/IBGE (tabela 3940), que agrupa algumas espécies: por exemplo, "Pintado, cachara, cachapira e pintachara, surubim" e "Pacu e patinga" (onde costuma entrar o pacu-caranha). Ao escolher uma espécie, o mapa, os números, a curva e a tabela passam a usar só a produção dela. A escolha de espécie vale só quando a contagem é por peixe criado.</p>
     <h4>Simulador</h4>
-    <p>As unidades hipotéticas funcionam como um estabelecimento inspecionado na sede do município. "Sugerir" escolhe, entre todos os municípios, o que sozinho mais aumenta a produção coberta no limite escolhido (heurística gulosa do problema de máxima cobertura). É um ponto de partida para discussão, não um estudo de viabilidade.</p>
+    <p>As unidades hipotéticas funcionam como um estabelecimento inspecionado na sede do município. "Sugerir" escolhe, entre todos os municípios, o que sozinho mais aumenta a parte coberta no limite escolhido (heurística gulosa do problema de máxima cobertura). É um ponto de partida para discussão, não um estudo de viabilidade.</p>
     <h4>Cuidados</h4>
     <ul>
-      <li>Alguns estabelecimentos estão em recuperação judicial e podem não estar operando; aparecem marcados.</li>
+      ${(info.restricoes ?? []).map((r) => `<li>${esc(r)}</li>`).join("")}
+      <li>Alguns estabelecimentos estão em recuperação judicial, falidos ou com dado incompleto no cadastro; aparecem marcados.</li>
       <li>A categoria "pescado" do SIF inclui ranários (abate de rãs), também marcados.</li>
       <li>A PPM mede a produção declarada da aquicultura; não inclui a pesca de captura.</li>
-      <li>O quadro "Pesca de captura no estado" usa a estimativa do MPA para 2025, que só existe por estado. Em Goiás, ela vem da declaração anual dos pescadores (REAP), não de medição de desembarque. É contexto: não entra no mapa nem na cobertura.</li>
+      ${S.uf === "AP" ? "<li>A relação do SIE do Amapá é um documento da Diagro de outubro de 2024; registros posteriores podem faltar.</li>" : ""}
+      ${cap ? `<li>O quadro "Pesca de captura no estado" usa a estimativa do MPA para ${CAP.ano}, que só existe por estado. Em ${esc(info.nome ?? S.uf)}, ela vem de: ${esc(cap.fontes)}. ${esc(cap.nota ?? "")} É contexto: não entra no mapa nem na cobertura.</li>` : ""}
     </ul>
     <h4>Fontes</h4>
     <table>${f}</table>
@@ -555,9 +585,11 @@ function lerHash() {
   if (h.get("mun")) S.sel = h.get("mun");
   if (h.get("sim")) S.sim = h.get("sim").split(",").filter(Boolean);
   if (h.get("esp")) S.esp = h.get("esp");
+  if (["prod", "pesc"].includes(h.get("peso"))) S.peso = h.get("peso");
+  return h.has("uf");
 }
 function gravarHash() {
-  const h = new URLSearchParams({ uf: S.uf, camada: S.camada, T: S.T, ano: S.ano, fator: S.fator });
+  const h = new URLSearchParams({ uf: S.uf, camada: S.camada, peso: S.peso, T: S.T, ano: S.ano, fator: S.fator });
   if (S.sel) h.set("mun", S.sel);
   if (S.sim.length) h.set("sim", S.sim.join(","));
   if (S.esp) h.set("esp", S.esp);
@@ -568,7 +600,13 @@ function gravarHash() {
 // Orquestração
 // ---------------------------------------------------------------------------
 function sincronizarControles() {
-  document.querySelectorAll("#seg-camada button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.v === S.camada)));
+  document.querySelectorAll("#seg-camada button").forEach((b) => {
+    b.setAttribute("aria-checked", String(b.dataset.v === S.camada));
+    b.disabled = !sieOk() && b.dataset.v !== "SIF";
+    b.title = b.disabled ? "Cadastro do SIE ainda não levantado neste estado" : "";
+  });
+  document.querySelectorAll("#seg-peso button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.v === S.peso)));
+  $("#bloco-especie").hidden = !D.esp || porPesc();
   $("#rng-T").value = S.T; $("#out-T").textContent = fmtH(S.T).replace(" 00", "");
   $("#rng-ano").value = S.ano; $("#out-ano").textContent = S.ano;
   $("#sel-fator").value = S.fator.toFixed(1);
@@ -605,6 +643,8 @@ function alternarPlay() {
 
 function ligarControles() {
   document.querySelectorAll("#seg-camada button").forEach((b) => b.addEventListener("click", () => { S.camada = b.dataset.v; tudo(); }));
+  document.querySelectorAll("#seg-peso button").forEach((b) => b.addEventListener("click", () => { S.peso = b.dataset.v; if (S.peso === "pesc") S.esp = ""; tudo(); }));
+  $("#btn-trocar").addEventListener("click", () => mostrarEntrada(true));
   $("#rng-T").addEventListener("input", (e) => { S.T = +e.target.value; tudo(); });
   $("#rng-ano").addEventListener("input", (e) => { S.ano = +e.target.value; tudo(); });
   $("#sel-fator").addEventListener("change", (e) => { S.fator = +e.target.value; tudo(); });
@@ -634,36 +674,88 @@ function ligarControles() {
     $("#mapa").scrollIntoView({ behavior: "smooth", block: "center" });
   });
   $("#btn-csv").addEventListener("click", baixarCSV);
-  const abrirSobre = (e) => { e?.preventDefault(); $("#dlg-sobre").showModal(); };
+  const abrirSobre = (e) => { e?.preventDefault(); if (D) $("#dlg-sobre").showModal(); };
   $("#btn-sobre").addEventListener("click", abrirSobre);
+  $("#btn-cuidados-sobre").addEventListener("click", () => { $("#dlg-cuidados").close(); abrirSobre(); });
   $("#link-sobre").addEventListener("click", abrirSobre);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.sel && !$("#dlg-sobre").open) { S.sel = null; tudo(); } });
 }
 
-async function iniciar() {
-  lerHash();
-  const estados = await fetch(ESTADOS_URL).then((r) => r.json());
-  CAP = await fetch(CAPTURA_URL).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  $("#estado").innerHTML = estados.map((e) => `<option value="${e.uf}" ${e.ativo ? "" : "disabled"}>${esc(e.nome)}${e.ativo ? "" : " (em breve)"}</option>`).join("");
-  if (!estados.find((e) => e.uf === S.uf && e.ativo)) S.uf = estados.find((e) => e.ativo).uf;
-  $("#estado").value = S.uf;
-  $("#estado").addEventListener("change", async (e) => {
-    S.uf = e.target.value; S.sim = []; S.sel = null;
-    await carregarEstado(S.uf); prepararExternos(); desenharMalha(); desenharSobre(); desenharCaptura(); tudo();
-  });
-  iniciarMapa();
-  ligarControles();
+async function abrirEstado(uf, { manterPeso = false } = {}) {
+  // manterPeso = true quando vem de um link (hash): preserva peso, espécie, seleção e simulação.
+  S.uf = uf;
+  if (!manterPeso) { S.sim = []; S.sel = null; S.esp = ""; S.camada = "AMBOS"; }
+  document.body.classList.remove("na-entrada");
+  $("#entrada").hidden = true;
+  $("#estado").value = uf;
   try {
-    await carregarEstado(S.uf);
+    await carregarEstado(uf);
   } catch (err) {
     $("#carregando").textContent = `Não foi possível carregar os dados (${err.message}).`;
     return;
   }
+  const info = infoEstado();
+  if (!manterPeso || !S.peso) S.peso = info.peso_padrao ?? "prod";
+  if (!sieOk()) S.camada = "SIF";
+  $("#sie-orgao").textContent = D.meta.sie_orgao ?? "a levantar";
+  $("#aviso-estado").innerHTML = info.aviso ? `${esc(info.aviso)} <button type="button" class="btn-texto" id="btn-ver-cuidados">Ver todas as restrições</button>` : "";
+  $("#btn-ver-cuidados")?.addEventListener("click", () => mostrarCuidados(info));
+  $("#aviso-estado").hidden = !info.aviso;
   prepararExternos();
+  mapa.invalidateSize();
+  if (!manterPeso) mostrarCuidados(info);
   desenharMalha();
   desenharSobre();
   desenharCaptura();
   tudo();
+}
+
+// Restrições do estado, mostradas ao abrir Amapá e Rio de Janeiro.
+function mostrarCuidados(info) {
+  if (!info.restricoes?.length) return;
+  $("#cuidados-titulo").textContent = `Antes de usar o mapa ${info.uf === "AP" ? "do Amapá" : info.uf === "RJ" ? "do Rio de Janeiro" : `de ${info.nome}`}`;
+  $("#cuidados-lista").innerHTML = info.restricoes.map((r) => `<li>${esc(r)}</li>`).join("");
+  $("#dlg-cuidados").showModal();
+}
+
+function mostrarEntrada(focar = true) {
+  if (timerPlay) alternarPlay();
+  document.body.classList.add("na-entrada");
+  $("#entrada").hidden = false;
+  history.replaceState(null, "", location.pathname + location.search);
+  if (focar === true) $("#placas button")?.focus();
+}
+
+function desenharPlacas() {
+  const mil = (t) => (t >= 1000 ? `${fmt1.format(t / 1000)} mil t` : `${fmtInt.format(t)} t`);
+  $("#placas").innerHTML = ESTADOS.filter((e) => e.ativo).map((e) => {
+    const n = e.numeros ?? {};
+    const insp = n.sie == null ? `${n.sif} SIF; SIE a levantar` : `${n.sif} SIF e ${n.sie} SIE`;
+    return `<button type="button" class="placa" data-uf="${e.uf}">
+      <span class="placa-topo"><span class="escudo">${e.uf}</span><span class="placa-nome">${esc(e.nome)}</span></span>
+      <span class="placa-perfil">${esc(e.perfil ?? "")}</span>
+      <dl class="placa-num">
+        <div><dt>Peixe criado em 2025</dt><dd>${mil(n.prod_t)}</dd></div>
+        <div><dt>Pescadores registrados</dt><dd>${fmtInt.format(n.pescadores)}</dd></div>
+        <div><dt>Inspeção no estado</dt><dd>${insp}</dd></div>
+      </dl>
+      ${e.cuidado ? `<span class="placa-cuidado">${esc(e.cuidado)}</span>` : ""}
+    </button>`;
+  }).join("");
+  $("#placas").querySelectorAll("[data-uf]").forEach((b) => b.addEventListener("click", () => abrirEstado(b.dataset.uf)));
+}
+
+async function iniciar() {
+  const temEstado = lerHash();
+  ESTADOS = await fetch(ESTADOS_URL).then((r) => r.json());
+  CAP = await fetch(CAPTURA_URL).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  $("#estado").innerHTML = ESTADOS.map((e) => `<option value="${e.uf}" ${e.ativo ? "" : "disabled"}>${esc(e.nome)}${e.ativo ? "" : " (em breve)"}</option>`).join("");
+  $("#estado").addEventListener("change", (e) => abrirEstado(e.target.value));
+  desenharPlacas();
+  iniciarMapa();
+  ligarControles();
+  if (!temEstado || !ESTADOS.find((e) => e.uf === S.uf && e.ativo)) { mostrarEntrada(false); return; }
+  await abrirEstado(S.uf, { manterPeso: true });
   if (S.sel && D.porCod.has(S.sel)) { const m = D.porCod.get(S.sel); mapa.setView([m.lat, m.lon], 7); }
 }
 

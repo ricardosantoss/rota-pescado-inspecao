@@ -1,0 +1,93 @@
+﻿cod_mun,municipio,regiao_imediata,regiao_intermediaria,latitude,longitude,area_km2,producao_t,valor_mil_reais,participacao_tilapia,pescadores_registrados
+3300100,Angra dos Reis,Angra dos Reis,Rio de Janeiro,-23.0011,-44.3196,-443.93328293471717,54.0,1440.0,0.6111111111111112,830
+3300159,Aperibé,Santo Antônio de Pádua,Campos dos Goytacazes,-21.6252,-42.1017,97.52829879258623,28.7,516.0,0.3832752613240418,28
+3300209,Araruama,Cabo Frio,Macaé - Rio das Ostras - Cabo Frio,-22.8697,-42.3326,645.3618196125276,0.0,0.0,0.0,149
+3300225,Areal,Petrópolis,Petrópolis,-22.2283,-43.1118,113.80433235025826,0.0,0.0,0.0,0
+3300233,Armação dos Búzios,Cabo Frio,Macaé - Rio das Ostras - Cabo Frio,-22.7528,-41.8846,72.27490817217006,0.0,0.0,0.0,303
+3300258,Arraial do Cabo,Cabo Frio,Macaé - Rio das Ostras - Cabo Frio,-22.9774,-42.0267,156.76741334943816,0.0,0.0,0.0,658
+3300308,Barra do Piraí,Volta Redonda - Barra Mansa,Volta Redonda - Barra Mansa,-22.4715,-43.8269,584.7421901349877,30.0,390.0,1.0,3
+3300407,Barra Mansa,Volta Redonda - Barra Mansa,Volta Redonda - Barra Mansa,-22.5481,-44.1752,555.1055058898735,4.5,87.0,1.0,1
+3300456,Belford Roxo,Rio de Janeiro,Rio de Janeiro,-22.764,-43.3992,81.25621861736427,0.0,0.0,0.0,28
+3300506,Bom Jardim,Nova Friburgo,Petrópolis,-22.1545,-42.4251,392.3825972054879,0.0,0.0,0.0,1
+3300605,Bom Jesus do Itabapoana,Itaperuna,Campos dos Goytacazes,-21.1449,-41.6822,609.6389887434788,108.0,1502.0,0.9537037037037037,11
+3300704,Cabo Frio,Cabo Frio,Macaé - Rio das Ostras - Cabo Frio,-22.8894,-42.0286,410.2517029709895,5.4,79.0,1.0,670
+3300803,Cachoeiras de Macacu,Rio Bonito,Rio de Janeiro,-22.4658,-42.6523,971.9997628492501,0.0,0.0,0.0,3
+3300902,Cambuci,Santo Antônio de Pádua,Campos dos Goytacazes,-21.5691,-41.9187,571.687069095493,13.0,156.0,1.0,38
+3300936,Carapebus,Macaé - Rio das Ostras,Macaé - Rio das Ostras - Cabo Frio,-22.1821,-41.663,312.64231880462614,0.0,0.0,0.0,51
+3300951,Comendador Levy Gasparian,Três Rios - Paraíba do Sul,Petrópolis,-22.0404,-43.214,108.08411182338448,0.0,0.0,0.0,0
+3301009,Campos dos Goytacazes,Campos dos Goytacazes,Campos dos Goytacazes,-21.7622,-41.3181,4115.296555390998,128.3,1822.0,1.0,2538
+3301108,Cantagalo,Nova Friburgo,Petrópolis,-21.9797,-42.3664,763.8296813708021,18.365,188.0,0.9801252382248843,28
+3301157,Cardoso Moreira,Campos dos Goytacazes,Campos dos Goytacazes,-21.4846,-41.6165,526.074793369058,0.0,0.0,0.0,71
+3301207,Carmo,Nova Friburgo,Petrópolis,-21.931,-42.6046,327.04149475534956,9.0,108.0,1.0,13
+3301306,Casimiro de Abreu,Macaé - Rio das Ostras,Macaé - Rio das Ostras - Cabo Frio,-22.4812,-42.2066,470.76165944588024,26.066,262.0,0.9220056778945753,22
+3301405,Conceição de Macabu,Macaé - Rio das Ostras,Macaé - Rio das Ostras - Cabo Frio,-22.0834,-41.8719,354.1153426626857,0.0,0.0,0.0,3
+3301504,Cordeiro,Nova Friburgo,Petrópolis,-22.0267,-42.3648,117.39715450915348,0.0,0.0,0.0,1
+3301603,Duas Barras,Nova Friburgo,Petrópolis,-22.0536,-42.5232,382.4327468788025,50.5,771.0,0.7920792079207921,0
+3301702,Duque de Caxias,Rio de Janeiro,Rio de Janeiro,-22.7858,-43.3049,471.6313184796868,7.65,119.0,0.6928104575163399,263
+3301801,Engenheiro Paulo de Frontin,Volta Redonda - Barra Mansa,Volta Redonda - Barra Mansa,-22.5498,-43.6827,140.9293856928837,0.0,0.0,0.0,0
+3301850,Guapimirim,Rio de Janeiro,Rio de Janeiro,-22.5347,-42.9895,367.22845018608814,154.0,1540.0,1.0,45
+3301876,Iguaba Grande,Cabo Frio,Macaé - Rio das Ostras - Cabo Frio,-22.8495,-42.2299,52.55524086017422,0.0,0.0,0.0,116
+3301900,Itaboraí,Rio de Janeiro,Rio de Janeiro,-22.7565,-42.8639,430.6273913242484,29.0,348.0,1.0,157
+3302007,Itaguaí,Rio de Janeiro,Rio de Janeiro,-22.8636,-43.7798,-246.17217428221116,0.0,0.0,0.0,294
+3302056,Italva,Campos dos Goytacazes,Campos dos Goytacazes,-21.4296,-41.7014,302.1936558315417,12.131,176.0,0.6034127442090512,125
+3302106,Itaocara,Santo Antônio de Pádua,Campos dos Goytacazes,-21.6748,-42.0758,436.800156259233,35.0,578.0,1.0,110
+3302205,Itaperuna,Itaperuna,Campos dos Goytacazes,-21.1997,-41.8799,1128.2685315377175,27.46,593.0,0.28587035688273854,182
+3302254,Itatiaia,Resende,Volta Redonda - Barra Mansa,-22.4897,-44.5675,227.55185945611572,6.0,108.0,1.0,20
+3302270,Japeri,Rio de Janeiro,Rio de Janeiro,-22.6435,-43.6602,84.28778803637958,3.0,26.0,1.0,3
+3302304,Laje do Muriaé,Itaperuna,Campos dos Goytacazes,-21.2091,-42.1271,254.17564627764023,27.01,489.0,0.47019622362088115,5
+3302403,Macaé,Macaé - Rio das Ostras,Macaé - Rio das Ostras - Cabo Frio,-22.3768,-41.7848,-1236.396980363208,0.0,0.0,0.0,771
+3302452,Macuco,Nova Friburgo,Petrópolis,-21.9813,-42.2533,78.72399286985535,0.0,0.0,0.0,0
+3302502,Magé,Rio de Janeiro,Rio de Janeiro,-22.6632,-43.0315,391.8853909015899,65.0,1105.0,1.0,1078
+3302601,Mangaratiba,Rio de Janeiro,Rio de Janeiro,-22.9594,-44.0409,-359.058217074009,800.0,7600.0,1.0,455
+3302700,Maricá,Rio de Janeiro,Rio de Janeiro,-22.9354,-42.8246,369.56284345372444,27.0,351.0,1.0,485
+3302809,Mendes,Volta Redonda - Barra Mansa,Volta Redonda - Barra Mansa,-22.5245,-43.7312,77.48171387216918,0.0,0.0,0.0,0
+3302858,Mesquita,Rio de Janeiro,Rio de Janeiro,-22.8028,-43.4601,39.67134085957649,0.0,0.0,0.0,10
+3302908,Miguel Pereira,Valença,Volta Redonda - Barra Mansa,-22.4572,-43.4803,291.83069584110564,20.0,300.0,1.0,1
+3303005,Miracema,Santo Antônio de Pádua,Campos dos Goytacazes,-21.4148,-42.1938,309.94244544310806,32.7,654.0,1.0,2
+3303104,Natividade,Itaperuna,Campos dos Goytacazes,-21.039,-41.9697,393.73002489032797,4.207,42.0,1.0,17
+3303203,Nilópolis,Rio de Janeiro,Rio de Janeiro,-22.8057,-43.4233,18.81370320598742,0.0,0.0,0.0,8
+3303302,Niterói,Rio de Janeiro,Rio de Janeiro,-22.8832,-43.1034,131.398973268542,0.0,0.0,0.0,620
+3303401,Nova Friburgo,Nova Friburgo,Petrópolis,-22.2932,-42.5377,947.0967730224243,19.45,862.0,0.02313624678663239,6
+3303500,Nova Iguaçu,Rio de Janeiro,Rio de Janeiro,-22.7556,-43.4603,525.6901911000202,2.0,18.0,1.0,87
+3303609,Paracambi,Rio de Janeiro,Rio de Janeiro,-22.6078,-43.7108,182.3954035353686,0.0,0.0,0.0,0
+3303708,Paraíba do Sul,Três Rios - Paraíba do Sul,Petrópolis,-22.1585,-43.304,589.6077725946557,284.0,2718.0,1.0,0
+3303807,Paraty,Angra dos Reis,Rio de Janeiro,-23.2221,-44.7175,-937.8154890737849,4.458,89.0,1.0,471
+3303856,Paty do Alferes,Valença,Volta Redonda - Barra Mansa,-22.4309,-43.4285,324.05935384433025,29.0,450.0,1.0,0
+3303906,Petrópolis,Petrópolis,Petrópolis,-22.52,-43.1926,805.0394688021748,9.0,405.0,0.0,17
+3303955,Pinheiral,Volta Redonda - Barra Mansa,Volta Redonda - Barra Mansa,-22.5172,-44.0022,78.0816921311769,15.0,225.0,1.0,4
+3304003,Piraí,Volta Redonda - Barra Mansa,Volta Redonda - Barra Mansa,-22.6215,-43.9081,512.7873106394994,1.0,15.0,1.0,2
+3304102,Porciúncula,Itaperuna,Campos dos Goytacazes,-20.9632,-42.0465,309.09050489754566,79.607,1987.0,0.9798133329983544,8
+3304110,Porto Real,Resende,Volta Redonda - Barra Mansa,-22.4175,-44.2952,51.3373229953837,5.0,90.0,1.0,1
+3304128,Quatis,Resende,Volta Redonda - Barra Mansa,-22.4045,-44.2597,288.5101381330868,100.0,1700.0,1.0,0
+3304144,Queimados,Rio de Janeiro,Rio de Janeiro,-22.7102,-43.5518,78.36117868013478,0.0,0.0,0.0,10
+3304151,Quissamã,Macaé - Rio das Ostras,Macaé - Rio das Ostras - Cabo Frio,-22.1031,-41.4693,731.8606380001714,0.0,0.0,0.0,139
+3304201,Resende,Resende,Volta Redonda - Barra Mansa,-22.4705,-44.4509,1124.9736086525872,7.0,140.0,1.0,14
+3304300,Rio Bonito,Rio Bonito,Rio de Janeiro,-22.7181,-42.6276,469.3679445649743,7.5,113.0,1.0,3
+3304409,Rio Claro,Volta Redonda - Barra Mansa,Volta Redonda - Barra Mansa,-22.72,-44.1419,852.4489277640592,30.0,360.0,1.0,7
+3304508,Rio das Flores,Valença,Volta Redonda - Barra Mansa,-22.1692,-43.5856,484.59234626750447,11.0,154.0,1.0,1
+3304524,Rio das Ostras,Macaé - Rio das Ostras,Macaé - Rio das Ostras - Cabo Frio,-22.5174,-41.9475,235.81063123123099,0.0,0.0,0.0,128
+3304557,Rio de Janeiro,Rio de Janeiro,Rio de Janeiro,-22.9129,-43.2003,-1203.9194213212004,0.0,0.0,0.0,2420
+3304607,Santa Maria Madalena,Nova Friburgo,Petrópolis,-21.9547,-42.0098,833.2622246431193,28.5,392.0,0.8421052631578947,6
+3304706,Santo Antônio de Pádua,Santo Antônio de Pádua,Campos dos Goytacazes,-21.541,-42.1832,615.1247354806997,37.59,1207.0,0.4038308060654429,61
+3304755,São Francisco de Itabapoana,Campos dos Goytacazes,Campos dos Goytacazes,-21.4702,-41.1091,1137.8059747060352,13.197,112.0,1.0,2916
+3304805,São Fidélis,Campos dos Goytacazes,Campos dos Goytacazes,-21.6551,-41.756,1048.4690418979726,0.0,0.0,0.0,285
+3304904,São Gonçalo,Rio de Janeiro,Rio de Janeiro,-22.8268,-43.0634,252.7278288157671,0.0,0.0,0.0,1870
+3305000,São João da Barra,Campos dos Goytacazes,Campos dos Goytacazes,-21.638,-41.0446,470.464874875676,0.0,0.0,0.0,948
+3305109,São João de Meriti,Rio de Janeiro,Rio de Janeiro,-22.8058,-43.3729,35.51825102837845,0.0,0.0,0.0,34
+3305133,São José de Ubá,Itaperuna,Campos dos Goytacazes,-21.3661,-41.9511,255.45731427425366,26.0,499.0,0.7307692307692307,3
+3305158,São José do Vale do Rio Preto,Petrópolis,Petrópolis,-22.1525,-42.9327,223.80616893793746,0.0,0.0,0.0,0
+3305208,São Pedro da Aldeia,Cabo Frio,Macaé - Rio das Ostras - Cabo Frio,-22.8429,-42.1026,347.80715902684574,0.0,0.0,0.0,800
+3305307,São Sebastião do Alto,Nova Friburgo,Petrópolis,-21.9578,-42.1328,403.75745546978635,4.5,130.0,0.7777777777777778,2
+3305406,Sapucaia,Três Rios - Paraíba do Sul,Petrópolis,-21.9949,-42.9142,549.950375572856,40.32,806.0,1.0,13
+3305505,Saquarema,Rio de Janeiro,Rio de Janeiro,-22.9292,-42.5099,362.22725224105847,0.0,0.0,0.0,505
+3305554,Seropédica,Rio de Janeiro,Rio de Janeiro,-22.7526,-43.7155,288.263296207607,0.0,0.0,0.0,7
+3305604,Silva Jardim,Rio Bonito,Rio de Janeiro,-22.6574,-42.3961,954.9166901075085,17.35,278.0,0.7665706051873199,18
+3305703,Sumidouro,Nova Friburgo,Petrópolis,-22.0485,-42.6761,401.8989010537716,11.0,209.0,1.0,0
+3305752,Tanguá,Rio de Janeiro,Rio de Janeiro,-22.7423,-42.7202,147.912546551035,0.0,0.0,0.0,4
+3305802,Teresópolis,Petrópolis,Petrópolis,-22.4165,-42.9752,782.6053916933181,23.41,351.0,1.0,5
+3305901,Trajano de Moraes,Nova Friburgo,Petrópolis,-22.0638,-42.0643,599.8222846472463,2.1,29.0,1.0,1
+3306008,Três Rios,Três Rios - Paraíba do Sul,Petrópolis,-22.1165,-43.2185,329.42765197602193,0.0,0.0,0.0,7
+3306107,Valença,Valença,Volta Redonda - Barra Mansa,-22.2445,-43.7129,1324.0388617757112,5.0,105.0,1.0,1
+3306156,Varre-Sai,Itaperuna,Campos dos Goytacazes,-20.9276,-41.8701,192.89814090329423,0.0,0.0,0.0,0
+3306206,Vassouras,Valença,Volta Redonda - Barra Mansa,-22.4059,-43.6686,560.0200936700362,0.0,0.0,0.0,2
+3306305,Volta Redonda,Volta Redonda - Barra Mansa,Volta Redonda - Barra Mansa,-22.5202,-44.0996,184.4105535505212,0.0,0.0,0.0,5

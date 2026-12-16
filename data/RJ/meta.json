@@ -1,0 +1,213 @@
+{
+ "uf": "RJ",
+ "ano_final": 2025,
+ "anos": [
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "gerado_em": "2026-12-16",
+ "n_municipios": 92,
+ "n_nos": 114,
+ "pct_pares_osrm": 100.0,
+ "n_sif": 45,
+ "n_sie": 0,
+ "nos_externos": [
+  {
+   "cod": "3118601",
+   "nome": "Contagem",
+   "uf": "MG",
+   "lat": -19.9321,
+   "lon": -44.0539
+  },
+  {
+   "cod": "3131703",
+   "nome": "Itabira",
+   "uf": "MG",
+   "lat": -19.6239,
+   "lon": -43.2312
+  },
+  {
+   "cod": "3136702",
+   "nome": "Juiz de Fora",
+   "uf": "MG",
+   "lat": -21.7595,
+   "lon": -43.3398
+  },
+  {
+   "cod": "3144706",
+   "nome": "Nova Era",
+   "uf": "MG",
+   "lat": -19.7577,
+   "lon": -43.0333
+  },
+  {
+   "cod": "3165404",
+   "nome": "Sapucaí-Mirim",
+   "uf": "MG",
+   "lat": -22.7409,
+   "lon": -45.738
+  },
+  {
+   "cod": "3165537",
+   "nome": "Sarzedo",
+   "uf": "MG",
+   "lat": -20.0367,
+   "lon": -44.1446
+  },
+  {
+   "cod": "3170057",
+   "nome": "Ubaporanga",
+   "uf": "MG",
+   "lat": -19.6351,
+   "lon": -42.1059
+  },
+  {
+   "cod": "3171303",
+   "nome": "Viçosa",
+   "uf": "MG",
+   "lat": -20.7559,
+   "lon": -42.8742
+  },
+  {
+   "cod": "3202801",
+   "nome": "Itapemirim",
+   "uf": "ES",
+   "lat": -21.0095,
+   "lon": -40.8307
+  },
+  {
+   "cod": "3204203",
+   "nome": "Piúma",
+   "uf": "ES",
+   "lat": -20.8334,
+   "lon": -40.7268
+  },
+  {
+   "cod": "3505708",
+   "nome": "Barueri",
+   "uf": "SP",
+   "lat": -23.5057,
+   "lon": -46.879
+  },
+  {
+   "cod": "3510609",
+   "nome": "Carapicuíba",
+   "uf": "SP",
+   "lat": -23.5235,
+   "lon": -46.8407
+  },
+  {
+   "cod": "3513009",
+   "nome": "Cotia",
+   "uf": "SP",
+   "lat": -23.6022,
+   "lon": -46.919
+  },
+  {
+   "cod": "3518800",
+   "nome": "Guarulhos",
+   "uf": "SP",
+   "lat": -23.4538,
+   "lon": -46.5333
+  },
+  {
+   "cod": "3522505",
+   "nome": "Itapevi",
+   "uf": "SP",
+   "lat": -23.5488,
+   "lon": -46.9327
+  },
+  {
+   "cod": "3527306",
+   "nome": "Louveira",
+   "uf": "SP",
+   "lat": -23.0856,
+   "lon": -46.9484
+  },
+  {
+   "cod": "3534401",
+   "nome": "Osasco",
+   "uf": "SP",
+   "lat": -23.5324,
+   "lon": -46.7916
+  },
+  {
+   "cod": "3548500",
+   "nome": "Santos",
+   "uf": "SP",
+   "lat": -23.9535,
+   "lon": -46.335
+  },
+  {
+   "cod": "3548807",
+   "nome": "São Caetano do Sul",
+   "uf": "SP",
+   "lat": -23.6229,
+   "lon": -46.5548
+  },
+  {
+   "cod": "3549102",
+   "nome": "São João da Boa Vista",
+   "uf": "SP",
+   "lat": -21.9707,
+   "lon": -46.7944
+  },
+  {
+   "cod": "3550308",
+   "nome": "São Paulo",
+   "uf": "SP",
+   "lat": -23.5329,
+   "lon": -46.6395
+  },
+  {
+   "cod": "3550605",
+   "nome": "São Roque",
+   "uf": "SP",
+   "lat": -23.5226,
+   "lon": -47.1357
+  }
+ ],
+ "fontes": [
+  {
+   "dado": "Produção de peixe criado por município, 2015–2025",
+   "fonte": "IBGE, Pesquisa da Pecuária Municipal (tabela 3940)",
+   "url": "https://sidra.ibge.gov.br/tabela/3940"
+  },
+  {
+   "dado": "Estabelecimentos de pescado com SIF ativo",
+   "fonte": "MAPA, SIGSIF (dados abertos), consulta em 24/11/2026",
+   "url": "https://dados.agricultura.gov.br/dataset/062166e3-b515-4274-8e7d-68aadd64b820"
+  },
+  {
+   "dado": "Tempos de viagem entre sedes municipais",
+   "fonte": "OSRM sobre o OpenStreetMap, calculado em 16/12/2026",
+   "url": "https://project-osrm.org"
+  },
+  {
+   "dado": "Pescadores profissionais registrados por município",
+   "fonte": "MPA, Registro Geral da Atividade Pesqueira (arquivo de 11/11/2026, só contagens)",
+   "url": "https://www.gov.br/mpa/pt-br/acesso-a-informacao/dados-abertos-2"
+  },
+  {
+   "dado": "Malha municipal",
+   "fonte": "geodata-br, a partir do IBGE",
+   "url": "https://github.com/tbrugz/geodata-br"
+  },
+  {
+   "dado": "Coordenadas das sedes",
+   "fonte": "kelvins/municipios-brasileiros",
+   "url": "https://github.com/kelvins/municipios-brasileiros"
+  }
+ ],
+ "sie_levantado": false,
+ "sie_orgao": null
+}

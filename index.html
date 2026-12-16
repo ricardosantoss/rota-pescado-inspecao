@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Acesso à inspeção de pescado | Rota do Pescado</title>
-  <meta name="description" content="Mapa interativo do acesso da piscicultura à inspeção sanitária federal (SIF) e estadual (SIE), por tempo de viagem. Projeto Rota do Pescado.">
+  <meta name="description" content="Mapa interativo do acesso à inspeção sanitária de pescado, federal (SIF) e estadual (SIE), por tempo de viagem, em Goiás, no Amapá e no Rio de Janeiro. Projeto Rota do Pescado.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 32c10-14 30-16 42-6l8-6v24l-8-6C38 48 18 46 8 32z' fill='%231f6f8b'/%3E%3Ccircle cx='44' cy='30' r='3' fill='white'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -17,21 +17,33 @@
       <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 32c10-14 30-16 42-6l8-6v24l-8-6C38 48 18 46 8 32z" fill="currentColor"/><circle cx="44" cy="30" r="3" fill="#fff"/></svg>
       <div>
         <h1>Acesso à inspeção de pescado</h1>
-        <p>Quanto tempo de estrada separa cada piscicultura de um frigorífico com inspeção. Projeto Rota do Pescado, IFG.</p>
+        <p>Quanto tempo de estrada separa cada município de um estabelecimento de pescado com inspeção. Projeto Rota do Pescado, IFG.</p>
       </div>
     </div>
     <div class="topo-acoes">
+      <button class="btn-texto" id="btn-trocar" type="button">Trocar de estado</button>
       <label class="sel-estado">
         <span>Estado</span>
         <select id="estado" aria-label="Estado"></select>
       </label>
       <button class="btn-texto" id="btn-sobre" type="button">Sobre os dados</button>
     </div>
+    <a class="instituicao" href="https://www.ifg.edu.br" target="_blank" rel="noopener" aria-label="Instituto Federal de Goiás (abre o site do IFG)">
+      <span class="inst-sigla">IFG</span>
+      <span class="inst-nome">Instituto Federal<br>de Goiás</span>
+    </a>
   </header>
+
+  <section class="entrada" id="entrada" hidden aria-labelledby="entrada-titulo">
+    <h2 id="entrada-titulo">Escolha o estado</h2>
+    <p>O projeto estuda a cadeia do pescado em três estados muito diferentes. Em cada um, o mapa mostra o tempo de estrada até a inspeção mais próxima.</p>
+    <div class="placas" id="placas"></div>
+  </section>
 
   <main class="layout">
     <!-- ======================= PAINEL DE CONTROLE ======================= -->
     <aside class="lateral" aria-label="Controles e indicadores">
+      <p class="aviso-estado" id="aviso-estado" hidden></p>
       <section class="bloco">
         <h2>Qual inspeção?</h2>
         <div class="seg" id="seg-camada" role="radiogroup" aria-label="Tipo de inspeção">
@@ -41,10 +53,19 @@
         </div>
         <div class="siglas" aria-hidden="true">
           <span><b>SIF</b> Serviço de Inspeção Federal<br><i>MAPA</i></span>
-          <span><b>SIE</b> Serviço de Inspeção Estadual<br><i>Agrodefesa</i></span>
+          <span><b>SIE</b> Serviço de Inspeção Estadual<br><i id="sie-orgao">Agrodefesa</i></span>
           <span>SIF <b>ou</b> SIE<br><i>qualquer inspeção</i></span>
         </div>
         <p class="ajuda" id="ajuda-camada"></p>
+      </section>
+
+      <section class="bloco">
+        <h2>Contar o quê?</h2>
+        <div class="seg seg-2" id="seg-peso" role="radiogroup" aria-label="O que contar na cobertura">
+          <button type="button" data-v="prod" role="radio">Peixe criado</button>
+          <button type="button" data-v="pesc" role="radio">Pescadores</button>
+        </div>
+        <p class="ajuda" id="ajuda-peso"></p>
       </section>
 
       <section class="bloco">
@@ -79,7 +100,7 @@
         </div>
         <div class="kpi">
           <span class="kpi-num" id="kpi-tmed">—</span>
-          <span class="kpi-rot">Tempo médio de uma tonelada até a inspeção</span>
+          <span class="kpi-rot" id="kpi-tmed-rot">Tempo médio de uma tonelada até a inspeção</span>
         </div>
         <div class="kpi">
           <span class="kpi-num" id="kpi-desc">—</span>
@@ -93,7 +114,7 @@
 
       <section class="bloco">
         <h2>Curva de cobertura</h2>
-        <p class="ajuda">Parte da produção do estado a até X horas de uma inspeção. A linha vertical é o limite escolhido.</p>
+        <p class="ajuda" id="ajuda-curva">Parte da produção do estado a até X horas de uma inspeção. A linha vertical é o limite escolhido.</p>
         <div id="curva" class="curva" role="img" aria-label="Curva de cobertura da produção por tempo de viagem"></div>
       </section>
 
@@ -133,7 +154,7 @@
   <!-- ======================= TABELA ======================= -->
   <section class="tabela-area">
     <div class="tabela-topo">
-      <h2>Municípios produtores</h2>
+      <h2 id="tabela-titulo">Municípios produtores</h2>
       <div class="tabela-acoes">
         <input type="search" id="busca" placeholder="Buscar município" aria-label="Buscar município">
         <button type="button" class="btn-texto" id="btn-csv">Baixar CSV</button>
@@ -146,6 +167,7 @@
             <th data-k="nome">Município</th>
             <th data-k="regiao">Região imediata</th>
             <th data-k="prod" class="n">Produção (t)</th>
+            <th data-k="pesc" class="n">Pescadores</th>
             <th data-k="tSIF" class="n">até o SIF</th>
             <th data-k="tSIE" class="n">até o SIE</th>
             <th data-k="t" class="n">até a inspeção (camada)</th>
@@ -205,9 +227,18 @@
   </span>
 </div>
     </div>
-    <p class="fontes">Dados públicos de IBGE (PPM), MAPA (SIGSIF), Agrodefesa (SIE), MPA (estatística pesqueira) e OpenStreetMap/OSRM.<br>
+    <p class="fontes">Dados públicos de IBGE (PPM), MAPA (SIGSIF), Agrodefesa e Diagro (SIE), MPA (registro de pescadores e estatística pesqueira) e OpenStreetMap/OSRM.<br>
       <a href="#" id="link-sobre">Método e limitações</a></p>
   </footer>
+
+  <dialog id="dlg-cuidados" class="dialogo cuidados" aria-labelledby="cuidados-titulo">
+    <h3 id="cuidados-titulo">Antes de usar o mapa</h3>
+    <ul id="cuidados-lista"></ul>
+    <form method="dialog" class="cuidados-acoes">
+      <button class="btn" value="ok">Entendi, abrir o mapa</button>
+      <button class="btn-texto" type="button" id="btn-cuidados-sobre">Ver método completo</button>
+    </form>
+  </dialog>
 
   <dialog id="dlg-sobre" class="dialogo">
     <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>

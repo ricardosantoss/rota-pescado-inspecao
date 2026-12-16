@@ -1,0 +1,17 @@
+﻿cod_mun,municipio,regiao_imediata,regiao_intermediaria,latitude,longitude,area_km2,producao_t,valor_mil_reais,participacao_tilapia,pescadores_registrados
+1600055,Serra do Navio,Porto Grande,Oiapoque - Porto Grande,0.901357,-52.0036,7762.099145308477,25.592,347.0,0.6892778993435449,73
+1600105,Amapá,Oiapoque,Oiapoque - Porto Grande,2.05267,-50.7957,9186.486382112289,61.504,873.0,0.0,839
+1600154,Pedra Branca do Amapari,Porto Grande,Oiapoque - Porto Grande,0.777424,-51.9503,9495.89059606588,161.308,2606.0,0.0,220
+1600204,Calçoene,Oiapoque,Oiapoque - Porto Grande,2.50475,-50.9512,14283.45143317284,18.257,270.0,0.0,393
+1600212,Cutias,Oiapoque,Oiapoque - Porto Grande,0.970761,-50.8005,2117.4412519169077,0.0,0.0,0.0,359
+1600238,Ferreira Gomes,Porto Grande,Oiapoque - Porto Grande,0.857256,-51.1795,5047.910962487334,137.015,2094.0,0.15989490201802722,253
+1600253,Itaubal,Macapá,Macapá,0.602185,-50.6996,1704.4948239736532,0.0,0.0,0.0,597
+1600279,Laranjal do Jari,Laranjal do Jari,Macapá,-0.804911,-52.453,30974.633280487535,123.038,2012.0,0.0,2006
+1600303,Macapá,Macapá,Macapá,0.034934,-51.0694,6419.716487315032,436.796,6423.0,0.11352210185074955,10883
+1600402,Mazagão,Macapá,Macapá,-0.11336,-51.2891,13140.787653108617,0.0,0.0,0.0,2693
+1600501,Oiapoque,Oiapoque,Oiapoque - Porto Grande,3.84074,-51.8331,22642.58832472881,63.436,1389.0,0.0,436
+1600535,Porto Grande,Porto Grande,Oiapoque - Porto Grande,0.71243,-51.4155,4407.029253921993,0.0,0.0,0.0,167
+1600550,Pracuúba,Oiapoque,Oiapoque - Porto Grande,1.74543,-50.7892,4965.402761146616,0.0,0.0,0.0,1054
+1600600,Santana,Macapá,Macapá,-0.045434,-51.1729,1578.704858708425,0.0,0.0,0.0,8694
+1600709,Tartarugalzinho,Oiapoque,Oiapoque - Porto Grande,1.50652,-50.9087,6718.168145654678,42.191,639.0,0.0,951
+1600808,Vitória do Jari,Laranjal do Jari,Macapá,-0.938,-52.424,2481.124840054394,17.301,289.0,0.0,1406

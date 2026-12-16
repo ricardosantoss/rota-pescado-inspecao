@@ -34,7 +34,7 @@ a { color: var(--primaria); }
 select { border: 1px solid var(--linha); border-radius: var(--raio); padding: 6px 8px; background: #fff; }
 
 /* ---------- layout ---------- */
-.layout { display: grid; grid-template-columns: 320px 1fr; height: calc(100vh - 70px); min-height: 560px; position: relative; }
+.layout { display: grid; grid-template-columns: 320px 1fr; height: calc(100vh - 88px); min-height: 560px; position: relative; }
 .lateral { overflow-y: auto; background: var(--painel); border-right: 1px solid var(--linha); padding: 8px 16px 24px; }
 .bloco { padding: 14px 0; border-bottom: 1px solid var(--linha); }
 .bloco:last-child { border-bottom: 0; }
@@ -214,3 +214,53 @@ tbody tr.sel { background: #dcebe2; }
 .especies li.atual .barra span { opacity: 1; background: var(--sim); }
 .especies .q { font-variant-numeric: tabular-nums; color: var(--suave); }
 .especies .zero { color: var(--suave); font-size: 12px; }
+
+/* ---------- escolha do estado: placas de saída ---------- */
+body.na-entrada .layout, body.na-entrada .tabela-area, body.na-entrada #btn-trocar, body.na-entrada .sel-estado, body.na-entrada #btn-sobre, body.na-entrada #link-sobre { display: none; }
+.entrada { max-width: 1080px; margin: 0 auto; padding: 40px 20px 56px; }
+.entrada h2 { font-size: 34px; font-weight: 800; letter-spacing: -.01em; }
+.entrada > p { max-width: 62ch; color: var(--suave); margin: 6px 0 26px; font-size: 16px; }
+.placas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.placa { display: flex; flex-direction: column; gap: 14px; text-align: left; cursor: pointer; border: 0; color: #fff; background: var(--primaria);
+  border-radius: 10px; padding: 22px 22px 20px; box-shadow: inset 0 0 0 5px var(--primaria), inset 0 0 0 8px #fff; }
+.placa:hover { background: var(--primaria-escura); box-shadow: inset 0 0 0 5px var(--primaria-escura), inset 0 0 0 8px #fff; }
+.placa:focus-visible { outline: 3px solid var(--sim); outline-offset: 3px; }
+.placa-topo { display: flex; align-items: center; gap: 12px; }
+.escudo { flex: none; background: #fff; color: var(--primaria); font-weight: 800; font-size: 17px; line-height: 1; padding: 8px 9px 6px; border-radius: 5px 5px 12px 12px; }
+.placa-nome { font-size: 30px; font-weight: 800; line-height: 1.05; }
+.placa-perfil { font-size: 15px; line-height: 1.35; margin: 0; }
+.placa-num { display: grid; gap: 6px; margin: auto 0 0; padding: 12px 0 0; border-top: 2px solid rgba(255,255,255,.55); }
+.placa-num div { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+.placa-num dt { opacity: .9; white-space: nowrap; }
+.placa-num dd { text-align: right; }
+.placa-num dd { margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; }
+.entrada .nota { max-width: 70ch; }
+@media (max-width: 900px) { .placas { grid-template-columns: 1fr; } .entrada h2 { font-size: 28px; } }
+
+/* ---------- avisos por estado e opções desligadas ---------- */
+.aviso-estado { margin: 10px 0 2px; padding: 10px 12px; border-left: 4px solid var(--sim); background: #fbf1ea; font-size: 13px; line-height: 1.4; }
+.aviso-estado[hidden] { display: none; }
+.seg.seg-2 { grid-template-columns: 1fr 1fr; }
+.seg button:disabled { color: #a5aeaa; background: #f3f5f3; cursor: not-allowed; }
+
+/* ---------- instituição ---------- */
+.instituicao { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--texto); padding-left: 16px; border-left: 1px solid var(--linha); }
+.topo-acoes { margin-left: auto; }
+.inst-sigla { font-weight: 800; font-size: 20px; line-height: 1; color: #fff; background: var(--primaria); padding: 7px 8px 5px; border-radius: var(--raio);
+  box-shadow: inset 0 0 0 2px var(--primaria), inset 0 0 0 3.5px #fff; }
+.inst-nome { font-size: 12px; line-height: 1.2; font-weight: 700; }
+.instituicao:hover .inst-nome { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .inst-nome { display: none; } }
+
+/* ---------- restrições por estado ---------- */
+.placa-cuidado { display: block; margin-top: 2px; padding: 8px 10px; background: #fff; color: var(--texto); border-radius: 4px; font-size: 13.5px; font-weight: 700; line-height: 1.3; border-left: 5px solid var(--sim); }
+.dialogo.cuidados { max-width: 620px; border-top: 6px solid var(--sim); }
+.cuidados ul { padding-left: 20px; margin: 12px 0 0; }
+.cuidados li { margin: 0 0 10px; line-height: 1.45; }
+.cuidados-acoes { display: flex; gap: 14px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+.aviso-estado .btn-texto { padding: 0; font-size: 13px; }
+@media (min-width: 901px) {
+  .topo { flex-wrap: nowrap; }
+  .marca { flex: 1 1 auto; min-width: 0; }
+  .topo-acoes, .instituicao { flex: none; }
+}
