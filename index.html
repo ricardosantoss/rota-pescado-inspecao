@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rota do Pescado · Acesso à inspeção de pescado</title>
+  <title>Acesso à inspeção de pescado | Rota do Pescado</title>
   <meta name="description" content="Mapa interativo do acesso da piscicultura à inspeção sanitária federal (SIF) e estadual (SIE), por tempo de viagem. Projeto Rota do Pescado.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 32c10-14 30-16 42-6l8-6v24l-8-6C38 48 18 46 8 32z' fill='%231f6f8b'/%3E%3Ccircle cx='44' cy='30' r='3' fill='white'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -17,7 +17,7 @@
       <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 32c10-14 30-16 42-6l8-6v24l-8-6C38 48 18 46 8 32z" fill="currentColor"/><circle cx="44" cy="30" r="3" fill="#fff"/></svg>
       <div>
         <h1>Acesso à inspeção de pescado</h1>
-        <p>Projeto Rota do Pescado · quanto tempo de estrada separa a piscicultura de um frigorífico inspecionado</p>
+        <p>Quanto tempo de estrada separa cada piscicultura de um frigorífico com inspeção. Projeto Rota do Pescado, IFG.</p>
       </div>
     </div>
     <div class="topo-acoes">
@@ -79,15 +79,15 @@
         </div>
         <div class="kpi">
           <span class="kpi-num" id="kpi-tmed">—</span>
-          <span class="kpi-rot">tempo médio de uma tonelada até a inspeção</span>
+          <span class="kpi-rot">Tempo médio de uma tonelada até a inspeção</span>
         </div>
         <div class="kpi">
           <span class="kpi-num" id="kpi-desc">—</span>
-          <span class="kpi-rot" id="kpi-desc-rot">de peixe além do limite</span>
+          <span class="kpi-rot" id="kpi-desc-rot">Peixe criado além do limite</span>
         </div>
         <div class="kpi">
           <span class="kpi-num" id="kpi-est">—</span>
-          <span class="kpi-rot">estabelecimentos na rede</span>
+          <span class="kpi-rot">Estabelecimentos inspecionados na rede</span>
         </div>
       </section>
 
@@ -97,9 +97,14 @@
         <div id="curva" class="curva" role="img" aria-label="Curva de cobertura da produção por tempo de viagem"></div>
       </section>
 
+      <section class="bloco captura" id="bloco-captura" hidden>
+        <h2>Pesca de captura no estado</h2>
+        <div id="captura"></div>
+      </section>
+
       <section class="bloco simulador">
         <div class="linha-rotulo">
-          <h2>Simulador "e se"</h2>
+          <h2>E se houvesse uma nova unidade?</h2>
           <label class="interruptor"><input type="checkbox" id="chk-sim"><span>ativar</span></label>
         </div>
         <p class="ajuda" id="sim-ajuda">Ative e clique em municípios do mapa para instalar unidades de inspeção hipotéticas. A cobertura é recalculada na hora.</p>
@@ -156,8 +161,7 @@
       <div class="credito">
   <span class="papel">Idealização</span>
   <span>
-    <b>Equipe A (Modelagem)</b> · 
-    <span class="destaque">Projeto Rota do Pescado</span> · IFG
+    <b>Equipe A (Modelagem)</b>, <span class="destaque">Projeto Rota do Pescado</span>, IFG
   </span>
 </div>
 
@@ -201,8 +205,8 @@
   </span>
 </div>
     </div>
-    <p class="fontes">Dados públicos: IBGE (PPM), MAPA (SIGSIF), Agrodefesa (SIE), OpenStreetMap/OSRM<br>
-      <a href="#" id="link-sobre">Método e Limitações</a></p>
+    <p class="fontes">Dados públicos de IBGE (PPM), MAPA (SIGSIF), Agrodefesa (SIE), MPA (estatística pesqueira) e OpenStreetMap/OSRM.<br>
+      <a href="#" id="link-sobre">Método e limitações</a></p>
   </footer>
 
   <dialog id="dlg-sobre" class="dialogo">

@@ -2,6 +2,8 @@
 // Site estático: lê data/<UF>/*.json e faz todos os cálculos no navegador.
 
 const ESTADOS_URL = "data/estados.json";
+const CAPTURA_URL = "data/captura_mpa_2025.json";
+let CAP = null;       // pesca de captura do MPA por estado (contexto, fora do cálculo)
 const OSRM_ROTA = "https://router.project-osrm.org/route/v1/driving/";
 const FAIXAS = [1, 2, 3, 4];
 const CORES_T = ["--t0", "--t1", "--t2", "--t3", "--t4"].map((v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
@@ -71,7 +73,7 @@ function prepararEspecies() {
   if (!D.esp) { bloco.hidden = true; S.esp = ""; return; }
   const tot = D.esp.especies.reduce((a, e) => a + e.total_ultimo_ano_t, 0);
   sel.innerHTML = `<option value="">Todas as espécies</option>` + D.esp.especies.filter((e) => e.total_ultimo_ano_t > 0 || Object.values(D.esp.dados).some((d) => d[D.esp.especies.indexOf(e)]))
-    .map((e) => `<option value="${e.id}">${esc(e.nome)}${e.total_ultimo_ano_t > 0 ? ` · ${fmtPct((e.total_ultimo_ano_t / tot) * 100)}` : " · sem produção em " + D.anos.at(-1)}</option>`).join("");
+    .map((e) => `<option value="${e.id}">${esc(e.nome)}${e.total_ultimo_ano_t > 0 ? ` (${fmtPct((e.total_ultimo_ano_t / tot) * 100)})` : ` (sem produção em ${D.anos.at(-1)})`}</option>`).join("");
   if (S.esp && !D.esp.especies.some((e) => String(e.id) === S.esp)) S.esp = "";
   sel.value = S.esp;
   bloco.hidden = false;
@@ -221,9 +223,9 @@ function atualizarMapa() {
     if (!p) continue;
     const off = tipo === "SIE" && grupos.has(`SIF|${cod}`) ? 0.06 : 0;
     const ic = L.divIcon({ className: "", html: `<div class="icone-est ${tipo.toLowerCase()}" style="width:${tipo === "SIF" ? 16 : 18}px;height:${tipo === "SIF" ? 16 : 18}px"><span>${lista.length > 1 ? lista.length : ""}</span></div>`, iconSize: [18, 18], iconAnchor: [9, 9] });
-    const linhas = lista.map((e) => `<div style="margin-top:4px"><b>${tipo} ${esc(e.numero)}</b> · ${esc(e.nome)}${e.avisos.length ? `<br><i style="color:#a1461a">${esc(e.avisos.join("; "))}</i>` : ""}</div>`).join("");
+    const linhas = lista.map((e) => `<div style="margin-top:4px"><b>${tipo} ${esc(e.numero)}</b>, ${esc(e.nome)}${e.avisos.length ? `<br><i style="color:#a1461a">${esc(e.avisos.join("; "))}</i>` : ""}</div>`).join("");
     L.marker([p[0], p[1] + off], { icon: ic, keyboard: false, zIndexOffset: tipo === "SIF" ? 600 : 500 })
-      .bindTooltip(`<b>${esc(nomeDe(cod))}</b> · ${lista.length} com ${tipo}${linhas}`, { className: "tt", direction: "top" })
+      .bindTooltip(`<b>${esc(nomeDe(cod))}</b>: ${lista.length} com ${tipo}${linhas}`, { className: "tt", direction: "top" })
       .on("click", () => D.porCod.has(cod) && clicarMunicipio(cod))
       .addTo(camadaEst);
   }
@@ -275,7 +277,7 @@ function atualizarKPIs() {
   let desc = 0;
   ts.forEach((x, k) => { if (x.t > S.T) desc += pesos[k]; });
   $("#kpi-desc").textContent = fmtT(desc);
-  $("#kpi-desc-rot").textContent = `de ${rotProd()} a mais de ${fmtH(S.T).replace(" 00", "")} da inspeção`;
+  $("#kpi-desc-rot").textContent = `${rotProd().charAt(0).toUpperCase()}${rotProd().slice(1)} a mais de ${fmtH(S.T).replace(" 00", "")} da inspeção`;
   const nSIF = calc.ativos.filter((e) => e.tipo === "SIF").length, nSIE = calc.ativos.filter((e) => e.tipo === "SIE").length;
   $("#kpi-est").textContent = fmtInt.format(calc.ativos.length);
   $("#kpi-est").title = `${nSIF} com SIF, ${nSIE} com SIE`;
@@ -352,7 +354,7 @@ function listaEspecies(m) {
   if (!l.length) return `<h4>Espécies criadas (${S.ano})</h4><p class="especies zero">A PPM não registra produção de peixe criado aqui em ${S.ano}.</p>`;
   const tot = l.reduce((s, x) => s + x.t, 0), max = l[0].t, kSel = idxEsp();
   return `<h4>Espécies criadas (${S.ano})</h4><ul class="especies">${l.map((x) => `
-    <li class="${x.k === kSel ? "atual" : ""}" title="${esc(x.e.nome)}"><span>${esc(x.e.nome)}</span><span class="q">${fmtT(x.t)} · ${fmtPct((x.t / tot) * 100)}</span>
+    <li class="${x.k === kSel ? "atual" : ""}" title="${esc(x.e.nome)}"><span>${esc(x.e.nome)}</span><span class="q">${fmtT(x.t)} (${fmtPct((x.t / tot) * 100)})</span>
       <span class="barra"><span style="width:${Math.max(2, (x.t / max) * 100).toFixed(1)}%"></span></span></li>`).join("")}</ul>`;
 }
 
@@ -368,9 +370,9 @@ function maisProximo(m, tipo) {
 
 function cartao(tipo, x) {
   if (!x) return `<div class="cartao"><div class="tipo ${tipo.toLowerCase()}">${tipo}</div><div class="tempo">—</div><div class="onde">nenhum em ${S.ano}</div></div>`;
-  return `<div class="cartao"><div class="tipo ${tipo.toLowerCase()}">${tipo} MAIS PRÓXIMO</div>
+  return `<div class="cartao"><div class="tipo ${tipo.toLowerCase()}">${tipo} mais próximo</div>
     <div class="tempo${x.t < 0.02 ? " aqui" : ""}">${x.t < 0.02 ? "no próprio município" : fmtH(x.t)}</div>
-    <div class="onde">${esc(nomeDe(x.cod))}${x.km ? ` · ${fmtInt.format(x.km)} km` : ""}</div></div>`;
+    <div class="onde">${esc(nomeDe(x.cod))}${x.km ? `, ${fmtInt.format(x.km)} km` : ""}</div></div>`;
 }
 
 function desenharFicha() {
@@ -388,7 +390,7 @@ function desenharFicha() {
   const lista = cands.map((e, n) => `<li>
       <span class="selo ${e.tipo.toLowerCase()}">${e.tipo === "SIM" ? "HIP." : e.tipo}</span>
       <div><div class="nome">${esc(e.nome)}</div>
-        <div class="det">${e.numero ? `${e.tipo} ${esc(e.numero)} · ` : ""}${esc(nomeDe(e.cod))}${e.desde ? ` · desde ${e.desde}` : ""}</div>
+        <div class="det">${e.numero ? `${e.tipo} ${esc(e.numero)}, ` : ""}${esc(nomeDe(e.cod))}${e.desde ? `, desde ${e.desde}` : ""}</div>
         ${e.avisos?.length ? `<div class="aviso">${esc(e.avisos.join("; "))}</div>` : ""}</div>
       <div class="dir"><b>${fmtH(e.t)}</b><div class="det">${e.km ? `${fmtInt.format(e.km)} km` : ""}</div>
         ${e.cod !== m.cod ? `<button class="btn-texto" data-rota="${e.cod}">ver rota</button>` : ""}</div></li>`).join("");
@@ -397,7 +399,7 @@ function desenharFicha() {
   const classe = t <= S.T ? `dentro do limite de ${fmtH(S.T).replace(" 00", "")}` : `fora do limite de ${fmtH(S.T).replace(" 00", "")}`;
   $("#ficha-conteudo").innerHTML = `
     <h3>${esc(m.nome)}</h3>
-    <div class="sub">${esc(m.regiao)}${m.reservatorio ? ` · reservatório ${esc(m.reservatorio)} (${m.cessoes} cess${m.cessoes > 1 ? "ões" : "ão"} em águas da União)` : ""}</div>
+    <div class="sub">Região de ${esc(m.regiao)}${m.reservatorio ? `. Reservatório ${esc(m.reservatorio)} (${m.cessoes} cess${m.cessoes > 1 ? "ões" : "ão"} em águas da União)` : ""}</div>
     <div class="grade">
       <div><span>${S.esp ? esc(nomeEspCurto(D.esp.especies[idxEsp()].nome)) : "Peixe criado"} em ${S.ano}</span><b>${fmtT(p)}</b></div>
       <div><span>Parte do estado</span><b>${tot ? fmtPct((p / tot) * 100) : "0%"}</b></div>
@@ -424,10 +426,10 @@ async function tracarRota(de, para) {
   try {
     const r = await fetch(`${OSRM_ROTA}${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`).then((x) => x.json());
     if (r.code !== "Ok") throw new Error(r.code);
-    const linha = L.geoJSON(r.routes[0].geometry, { style: { color: "#1f6f8b", weight: 4, opacity: 0.9 } }).addTo(camadaRota);
+    const linha = L.geoJSON(r.routes[0].geometry, { style: { color: "#00613a", weight: 4, opacity: 0.9 } }).addTo(camadaRota);
     mapa.fitBounds(linha.getBounds(), { padding: [40, 40], maxZoom: 9 });
   } catch (e) {
-    const linha = L.polyline([a, b], { color: "#1f6f8b", weight: 3, dashArray: "6 6" }).bindTooltip("Rota indisponível agora: linha reta", { className: "tt" }).addTo(camadaRota);
+    const linha = L.polyline([a, b], { color: "#00613a", weight: 3, dashArray: "6 6" }).bindTooltip("Rota indisponível agora: linha reta", { className: "tt" }).addTo(camadaRota);
     mapa.fitBounds(linha.getBounds(), { padding: [40, 40], maxZoom: 9 });
   }
 }
@@ -483,7 +485,8 @@ function baixarCSV() {
 // "Sobre os dados"
 // ---------------------------------------------------------------------------
 function desenharSobre() {
-  const f = D.meta.fontes.map((x) => `<tr><td>${esc(x.dado)}</td><td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.fonte)}</a>` : esc(x.fonte)}</td></tr>`).join("");
+  const fontes = CAP ? [...D.meta.fontes, { dado: `Pesca de captura por estado, ${CAP.ano}`, fonte: `${CAP.fonte}, acesso em ${CAP.acesso}`, url: CAP.url }] : D.meta.fontes;
+  const f = fontes.map((x) => `<tr><td>${esc(x.dado)}</td><td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.fonte)}</a>` : esc(x.fonte)}</td></tr>`).join("");
   $("#sobre-conteudo").innerHTML = `
     <h3>Sobre os dados e o método</h3>
     <p>O mapa mostra quanto tempo de estrada separa cada município do estabelecimento de pescado inspecionado mais próximo, e quanto da produção de peixe criado (PPM/IBGE) fica a até um limite de horas. Tudo é calculado no seu navegador a partir de dados públicos.</p>
@@ -506,10 +509,37 @@ function desenharSobre() {
       <li>Alguns estabelecimentos estão em recuperação judicial e podem não estar operando; aparecem marcados.</li>
       <li>A categoria "pescado" do SIF inclui ranários (abate de rãs), também marcados.</li>
       <li>A PPM mede a produção declarada da aquicultura; não inclui a pesca de captura.</li>
+      <li>O quadro "Pesca de captura no estado" usa a estimativa do MPA para 2025, que só existe por estado. Em Goiás, ela vem da declaração anual dos pescadores (REAP), não de medição de desembarque. É contexto: não entra no mapa nem na cobertura.</li>
     </ul>
     <h4>Fontes</h4>
     <table>${f}</table>
     <p class="nota">Dados gerados em ${esc(D.meta.gerado_em)}. Código aberto: o repositório traz o script que regenera os dados.</p>`;
+}
+
+// ---------------------------------------------------------------------------
+// Pesca de captura (MPA): só contexto por estado, não entra na cobertura
+// ---------------------------------------------------------------------------
+function desenharCaptura() {
+  const c = CAP?.estados?.[S.uf];
+  $("#bloco-captura").hidden = !c;
+  if (!c) return;
+  const pesca = c.pesca_marinha_t + c.pesca_continental_t;
+  const total = pesca + c.aquicultura_t;
+  const nome = $("#estado").selectedOptions[0]?.textContent ?? S.uf;
+  const barras = [
+    ["Aquicultura (PPM)", c.aquicultura_t, "criado"],
+    ["Pesca continental (rios e lagos)", c.pesca_continental_t, "cont"],
+    ["Pesca marinha", c.pesca_marinha_t, "mar"],
+  ].filter((b) => b[1] > 0).map(([rot, t, cls]) => `
+      <div class="cap-linha">
+        <div class="cap-rot"><span>${esc(rot)}</span><b>${fmtT(t)}</b></div>
+        <div class="cap-trilho"><span class="${cls}" style="width:${Math.max(0.8, (100 * t) / total).toFixed(1)}%"></span></div>
+      </div>`).join("");
+  $("#captura").innerHTML = `
+    <div class="kpi"><span class="kpi-num">${fmtT(pesca)}</span>
+      <span class="kpi-rot">Pescado em ${esc(nome)} em ${CAP.ano}, ${fmtPct((100 * pesca) / total)} de todo o pescado do estado</span></div>
+    <div class="cap-barras">${barras}</div>
+    <p class="ajuda">Fonte: <a href="${esc(CAP.url)}" target="_blank" rel="noopener">painel de estatística do MPA</a>, acesso em ${esc(CAP.acesso)}.</p>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -613,12 +643,13 @@ function ligarControles() {
 async function iniciar() {
   lerHash();
   const estados = await fetch(ESTADOS_URL).then((r) => r.json());
+  CAP = await fetch(CAPTURA_URL).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   $("#estado").innerHTML = estados.map((e) => `<option value="${e.uf}" ${e.ativo ? "" : "disabled"}>${esc(e.nome)}${e.ativo ? "" : " (em breve)"}</option>`).join("");
   if (!estados.find((e) => e.uf === S.uf && e.ativo)) S.uf = estados.find((e) => e.ativo).uf;
   $("#estado").value = S.uf;
   $("#estado").addEventListener("change", async (e) => {
     S.uf = e.target.value; S.sim = []; S.sel = null;
-    await carregarEstado(S.uf); prepararExternos(); desenharMalha(); desenharSobre(); tudo();
+    await carregarEstado(S.uf); prepararExternos(); desenharMalha(); desenharSobre(); desenharCaptura(); tudo();
   });
   iniciarMapa();
   ligarControles();
@@ -631,6 +662,7 @@ async function iniciar() {
   prepararExternos();
   desenharMalha();
   desenharSobre();
+  desenharCaptura();
   tudo();
   if (S.sel && D.porCod.has(S.sel)) { const m = D.porCod.get(S.sel); mapa.setView([m.lat, m.lon], 7); }
 }

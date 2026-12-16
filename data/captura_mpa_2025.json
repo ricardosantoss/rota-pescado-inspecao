@@ -1,0 +1,29 @@
+{
+  "ano": 2025,
+  "acesso": "10/12/2026",
+  "fonte": "MPA, Painel Unificado da Estatística Pesqueira e Aquícola (Boletim Estatístico 2025)",
+  "url": "https://www.gov.br/mpa/pt-br/assuntos/cadastro-registro-e-monitoramento/estatistica-pesqueira/painel-unificado-da-estatistica-pesqueira-e-aquicola",
+  "estados": {
+    "GO": {
+      "pesca_marinha_t": 0,
+      "pesca_continental_t": 436.4,
+      "aquicultura_t": 19117.7,
+      "fontes": "declaração anual dos pescadores registrados (REAP)",
+      "nota": "Equivale a cerca de 0,1 t por pescador registrado por ano; provavelmente subestima a pesca nos reservatórios."
+    },
+    "AP": {
+      "pesca_marinha_t": 1686.3,
+      "pesca_continental_t": 11716.5,
+      "aquicultura_t": 1086.4,
+      "fontes": "declaração anual dos pescadores (REAP) e mapa de bordo das embarcações",
+      "nota": "Em 2023/2024 o MPA não tinha dado de pesca continental para o Amapá; o salto de 2025 vem da entrada do REAP."
+    },
+    "RJ": {
+      "pesca_marinha_t": 87993.1,
+      "pesca_continental_t": 3696.7,
+      "aquicultura_t": 2984.0,
+      "fontes": "monitoramento de desembarque (FIPERJ/FUNDEPAG), mapa de bordo e REAP",
+      "nota": "A pesca marinha fica acima do PMAP-RJ (44 a 61 mil t por ano); o MPA ainda não publicou a metodologia de 2025."
+    }
+  }
+}
