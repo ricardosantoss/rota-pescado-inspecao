@@ -34,7 +34,7 @@ a { color: var(--primaria); }
 select { border: 1px solid var(--linha); border-radius: var(--raio); padding: 6px 8px; background: #fff; }
 
 /* ---------- layout ---------- */
-.layout { display: grid; grid-template-columns: 320px 1fr; height: calc(100vh - 88px); min-height: 560px; position: relative; }
+.layout { display: grid; grid-template-columns: 320px 1fr; height: calc(100vh - 88px - 37px); min-height: 560px; position: relative; }
 .lateral { overflow-y: auto; background: var(--painel); border-right: 1px solid var(--linha); padding: 8px 16px 24px; }
 .bloco { padding: 14px 0; border-bottom: 1px solid var(--linha); }
 .bloco:last-child { border-bottom: 0; }
@@ -267,3 +267,24 @@ body.na-entrada .layout, body.na-entrada .tabela-area, body.na-entrada #btn-troc
 
 .instituicao img { display: block; height: 56px; width: auto; }
 @media (max-width: 900px) { .instituicao img { height: 44px; } }
+
+/* ---------- faixa comum às páginas do projeto ---------- */
+.faixa-site { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 22px; background: var(--primaria-escura); padding: 6px 20px 5px; font-size: 14px; }
+.faixa-site a { color: #fff; text-decoration: none; font-weight: 600; padding: 4px 0 3px; border-bottom: 3px solid transparent; }
+.faixa-site a:hover { border-bottom-color: rgba(255,255,255,.5); }
+.faixa-site a[aria-current=page] { border-bottom-color: var(--amarelo); }
+.faixa-site .faixa-marca { font-weight: 800; margin-right: 6px; }
+.faixa-site a:focus-visible { outline-color: var(--amarelo); }
+:root { --amarelo: #ffc93c; }
+
+/* ---------- página inicial ---------- */
+.placas.duas { grid-template-columns: repeat(2, 1fr); max-width: 900px; }
+a.placa { text-decoration: none; }
+.escudo svg { display: block; width: 20px; height: 17px; }
+.inicio-nota { max-width: 70ch; color: var(--suave); font-size: 14px; margin: 26px 0 0; }
+@media (max-width: 900px) { .placas.duas { grid-template-columns: 1fr; } }
+@media (max-width: 900px) {
+  .topo:not(:has(.topo-acoes)) { flex-wrap: nowrap; }
+  .topo:not(:has(.topo-acoes)) .marca { flex: 1 1 auto; min-width: 0; }
+  .topo:not(:has(.topo-acoes)) .instituicao { border-left: 0; padding-left: 0; flex: none; }
+}

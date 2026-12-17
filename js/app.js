@@ -208,7 +208,7 @@ function atualizarMapa() {
     const m = D.porCod.get(cod);
     lyr.setStyle({ fillColor: corTempo(t), weight: S.sel === cod ? 2.5 : 0.6, color: S.sel === cod ? "#1d2422" : "#ffffff" });
     lyr.unbindTooltip();
-    if (m) lyr.bindTooltip(`<b>${esc(m.nome)}</b><br>${fmtT(prodAno(m))} de ${rotProd()} em ${S.ano}<br>${fmtPesc(m.pescadores)} registrados<br>${fmtH(t)} até a inspeção ${rotCamada[S.camada]}`, { sticky: true, className: "tt" });
+    if (m) lyr.bindTooltip(`<b>${esc(m.nome)}</b><br>${fmtT(prodAno(m))} de ${rotProd()} em ${S.ano}<br>${fmtPesc(m.pescadores)} registrado${m.pescadores === 1 ? "" : "s"}<br>${fmtH(t)} até a inspeção ${rotCamada[S.camada]}`, { sticky: true, className: "tt" });
   });
 
   // círculos de produção

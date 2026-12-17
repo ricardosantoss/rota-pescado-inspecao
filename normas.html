@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normas da cadeia do pescado | Rota do Pescado</title>
+<meta name="description" content="Explorador das normas da cadeia do pescado (federais, internacionais e de Goiás, Rio de Janeiro e Amapá) levantadas pela Equipe C do Projeto Rota do Pescado, IFG.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 32c10-14 30-16 42-6l8-6v24l-8-6C38 48 18 46 8 32z' fill='%2300613a'/%3E%3Ccircle cx='44' cy='30' r='3' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:var(--texto);--soft:var(--suave);--line:var(--linha);--panel:#eef2ee;--water:#e6ece7;--deep:var(--primaria-escura);--y:var(--amarelo);--yi:#14201b;--fed:var(--sif);--int:#8d9893;--go:var(--primaria);--rj:#1f6fb2;--ap:#c0651d;--serif:Overpass,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:20px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.marca-sec{display:grid;place-items:center;width:40px;height:40px;flex:none;background:var(--primaria);color:#fff;border-radius:var(--raio);box-shadow:inset 0 0 0 2px var(--primaria),inset 0 0 0 3.5px #fff;font-weight:800;font-size:24px;line-height:1;padding-top:3px}.credits .wrap{padding-block:40px 24px}</style>
+</head>
+<body>
+<nav class="faixa-site" aria-label="Páginas do projeto">
+<a class="faixa-marca" href="./">Rota do Pescado</a>
+<a href="inspecao.html">Acesso à inspeção</a>
+<a href="normas.html" aria-current="page">Normas da cadeia</a>
+</nav>
+<header class="topo">
+<div class="marca">
+<span class="marca-sec" aria-hidden="true">§</span>
+<div><h1>Normas da cadeia do pescado</h1>
+<p>Leis, decretos, portarias e normas técnicas levantadas pela Equipe C. Projeto Rota do Pescado, IFG.</p></div>
+</div>
+<a class="instituicao" href="https://www.ifg.edu.br" target="_blank" rel="noopener" title="Instituto Federal de Goiás">
+<img src="img/logo-ifg.png" alt="Instituto Federal de Goiás" width="46" height="56">
+</a>
+</header>
+<style>
+.top{padding-block:16px 0}
+.top h1{font-family:var(--serif);font-size:clamp(38px,6.2vw,68px);font-weight:700;line-height:1;letter-spacing:-.005em;max-width:16ch}
+.sub{margin:10px 0 0;font-size:20px;color:var(--soft);font-weight:500}
+.src{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:0;color:var(--soft);font-size:16px}
+.src b{color:var(--ink);font-weight:600}
+.btn-c{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:15px;font-weight:500}
+.btn-c:hover{border-color:var(--soft)}
+button,summary,.cell,label.btn{-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.lanes,.lane,.track,.axis,.figs{-webkit-user-select:none;user-select:none}.btn-c:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--rj);outline-offset:2px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.st-ok{background:var(--go)}.st-wait{background:var(--y)}.st-err{background:var(--ap)}
+</style>
+<header class="wrap top">
+<div class="src">
+<span><span class="dot st-wait" id="srcdot"></span><span id="srctxt">Carregando os dados…</span></span>
+<button class="btn-c" id="btnDrive" type="button">Atualizar do Drive</button>
+<label class="btn-c" for="fileIn" style="display:inline-flex;align-items:center">Carregar planilha (.xlsx)</label>
+<input type="file" id="fileIn" accept=".xlsx,.xls" hidden>
+<button class="btn-c" id="btnCfg" type="button" aria-expanded="false">Fonte no Drive</button>
+</div>
+<div id="cfg" hidden style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px">
+<label for="fid" style="color:var(--soft)">Link ou ID da planilha no Google Drive</label>
+<input id="fid" style="flex:1 1 320px;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px">
+<button class="btn-c" id="fidSave" type="button">Usar esta planilha</button>
+<span id="fidMsg" style="color:var(--soft)"></span>
+</div>
+</header>
+
+<style>
+.chart{padding-block:26px 6px}
+.lane{display:grid;grid-template-columns:clamp(112px,15vw,140px) minmax(0,1fr);align-items:start;margin-bottom:10px}
+.lname{border:0;background:none;padding:0 10px 0 0;text-align:start;font-size:16px;font-weight:700;cursor:pointer;line-height:1.15;margin-top:-4px}
+.lname small{display:block;font-weight:400;color:var(--soft);font-size:15px;margin-top:2px}
+.lname[aria-pressed=true]{text-decoration:underline;text-decoration-color:var(--lc);text-decoration-thickness:2px;text-underline-offset:4px}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:start;gap:1px;height:clamp(54px,7.5vw,78px);background:var(--water);border-top:2px solid var(--lc)}
+.cell{height:100%;display:flex;align-items:flex-start;cursor:pointer}
+.cell i{display:block;width:100%;border-radius:0 0 2px 2px;background:var(--lc)}
+#lanes.intro .cell i{transform-origin:top;animation:drop .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes drop{from{transform:scaleY(0)}to{transform:none}}
+.cell:hover{background:#d9e9ee}.cell.sel{box-shadow:inset 0 0 0 1px var(--ink)}
+.lane.off .track{border-top-color:var(--line)}.lane.off .cell i{opacity:.22}
+.lane.pick .cell:not(.sel) i{opacity:.3}.cell.sel i{opacity:1}
+@media (pointer:coarse),(max-width:700px){.cell{pointer-events:none;cursor:default}.track{cursor:pointer}.lname{min-height:48px;font-size:15px}}
+.axis{position:relative;height:24px;font-size:14px;color:var(--soft);margin-left:clamp(112px,15vw,140px);margin-bottom:4px}
+.axis span{position:absolute;transform:translateX(-50%);bottom:4px;font-variant-numeric:tabular-nums}
+.axis span::after{content:"";position:absolute;left:50%;bottom:-5px;height:4px;border-left:1px solid var(--soft)}
+.tip{font-size:16px;color:var(--soft);min-height:22px;margin-top:2px}
+.c-Federal{background:var(--fed)}.c-Internacional{background:var(--int)}.c-Goiás{background:var(--go)}.c-Rio{background:var(--rj)}.c-Amapá{background:var(--ap)}
+</style>
+<section class="wrap chart" aria-label="Linha do tempo das normas por ano">
+<div class="axis" id="axis"></div>
+<div id="lanes" class="intro"></div>
+<div class="tip" id="tip">Cada faixa é um lugar; quanto mais funda a barra, mais normas naquele ano.</div>
+</section>
+
+<style>
+.find{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.4vw,26px);line-height:1.3;max-width:34em;margin:22px 0 0;color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:22px 0 10px;border-top:2px solid var(--ink)}
+.fig{padding:12px 16px 14px;border-left:1px solid var(--line)}
+.fig:first-child{border-left:0}
+.fig.key{background:var(--y);color:var(--yi);border-left:0}
+.fig b{display:block;font-family:var(--serif);font-size:44px;line-height:1;font-weight:700;font-variant-numeric:lining-nums}
+.fig span{display:block;font-size:16px;line-height:1.3;margin-top:6px;color:inherit}
+.fig:not(.key) span{color:var(--soft)}
+@media (max-width:900px){.figs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-20px;padding-right:20px}.fig{flex:0 0 150px;scroll-snap-align:start}.fig b{font-size:34px}}
+@media (max-width:600px){.top h1{font-size:38px}.sub{font-size:18px}}
+</style>
+<section class="wrap">
+<p class="find" id="finding"></p>
+<div class="figs" id="figs"></div>
+</section>
+
+<style>
+.filters{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+@media (max-width:900px){.filters{position:static}}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.flab{font-size:16px;color:var(--soft);width:84px;flex:none}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:5px 11px;min-height:38px;font-size:16px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{opacity:.7;margin-left:4px}
+.search{flex:1 1 260px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+select{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:4px 8px;font-size:15px}
+.fbox>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;margin:4px 0}
+.fbox>summary::-webkit-details-marker{display:none}
+.fbox>summary::after{content:"▾";font-size:12px}.fbox[open]>summary::after{content:"▴"}
+#fcount:not(:empty){background:var(--ink);color:var(--bg);border-radius:999px;padding:0 8px;font-size:13px}
+@media (max-width:600px){.flab{width:100%;margin-top:6px}.frow{gap:6px}.chip{padding:5px 10px;font-size:13px}.search{flex-basis:100%}}
+</style>
+<div class="browse">
+<section class="filters" aria-label="Filtros">
+<div class="wrap">
+<div class="frow"><input class="search" id="q" type="search" placeholder="Buscar por título, número, órgão ou tema" aria-label="Buscar">
+<select id="ordem" aria-label="Ordem"><option value="desc">Mais recentes primeiro</option><option value="asc">Mais antigas primeiro</option></select>
+<button class="btn-c" id="limpar" type="button">Limpar filtros</button></div>
+<details class="fbox" id="fbox" open><summary>Filtros<span id="fcount"></span></summary>
+<div class="frow"><span class="flab">Onde</span><span id="f-onde" style="display:contents"></span></div>
+<div class="frow"><span class="flab">Esfera</span><span id="f-esfera" style="display:contents"></span></div>
+<div class="frow"><span class="flab">Elo</span><span id="f-elo" style="display:contents"></span></div>
+<div class="frow"><span class="flab">Situação</span><span id="f-sit" style="display:contents"></span></div>
+<div class="frow"><span class="flab">Atenção</span><span id="f-att" style="display:contents"></span>
+<label for="anoSel" class="flab" style="width:auto;margin-left:8px">Ano</label><select id="anoSel"><option value="">Todos os anos</option></select></div>
+</details>
+</div>
+</section>
+
+<style>
+.list{padding-block:8px 60px}
+.ygrp{display:grid;grid-template-columns:130px minmax(0,1fr);gap:0 24px;border-top:2px solid var(--ink);margin-top:30px}
+.yr{font-family:var(--serif);font-size:44px;font-weight:700;line-height:1;padding-top:14px;font-variant-numeric:lining-nums}
+.yr small{display:block;font-family:Overpass,sans-serif;font-size:15px;color:var(--soft);font-weight:400;margin-top:6px}
+.ygrp>div>.item:first-child{border-top:0}
+@media (max-width:760px){.ygrp{grid-template-columns:minmax(0,1fr)}.yr{font-size:36px}.yr small{display:inline;margin-left:10px}}
+.item{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 18px}
+@media (max-width:640px){.item{grid-template-columns:minmax(0,1fr)}.meta br{display:none}.meta .idc{margin-right:8px}.meta span[title]{margin-left:8px}}
+.meta{font-size:16px;color:var(--soft);padding-top:3px}
+.meta .idc{display:inline-block;font-weight:700;color:var(--ink)}
+.item h3{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.28;max-width:38em}
+.line2{font-size:16px;color:var(--soft);margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.tag{font-size:15px;padding:2px 9px;border-radius:4px;background:var(--panel)}
+.sit{font-weight:600}
+.s-Vigente{background:#dcfce7}.s-Vigente.com{background:#e0f2fe}
+.s-Revogada,.s-Retirada{background:#fee2e2}
+.s-A{background:#fef3c7}
+.s-Refer{background:var(--panel)}
+.olink{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+details{margin-top:8px;font-size:16px}
+summary{cursor:pointer;color:var(--soft);font-size:15px}
+details p{margin:6px 0;max-width:900px;white-space:pre-line}
+details dt{font-size:15px;color:var(--soft);margin-top:8px}details dd{margin:0}
+.empty{padding:40px 0;color:var(--soft)}
+.b-al{background:var(--y);color:var(--yi);font-weight:600}
+.b-pe{background:#ffe8d6;font-weight:600}
+.box{border-radius:8px;padding:8px 12px;margin:6px 0;background:var(--panel)}
+.box b{font-size:15px}.box p{margin:4px 0;font-size:15px}
+.rels{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.rel{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:3px 9px;min-height:34px;font-size:15px;cursor:pointer;font-weight:500}
+.rel:hover{border-color:var(--soft)}
+.item.flash{animation:fl 1.6s ease-out}
+@keyframes fl{from{background:#fff1c2}to{background:transparent}}
+</style>
+<main class="wrap list" id="list" aria-live="polite"></main>
+</div>
+
+<style>
+.credits{background:var(--deep);color:#eef4f0;margin-top:24px}
+.credits .wrap{padding-block:56px 28px}
+.credits a{color:inherit}
+.fhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.18)}
+.fhead .kick{margin:0 0 6px;font-size:14px;color:#b7cbbf}
+.fhead h2{font-family:var(--serif);font-size:clamp(34px,4.4vw,48px);font-weight:700;color:#fff}
+.fhead .lede{margin:10px 0 0;font-size:17px;color:#d6e2da;max-width:560px}
+.fhead .inst{margin:0;font-size:15px;color:#d6e2da;text-align:end;line-height:1.5}
+.fhead .inst b{color:#fff;font-weight:600}
+.roles{margin:0}
+.role{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 32px;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+@media (max-width:700px){.role{grid-template-columns:minmax(0,1fr)}.fhead .inst{text-align:start}}
+.role dt{font-size:14px;color:#b7cbbf;font-weight:600;padding-top:3px}
+.role dd{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px 32px}
+.who b{display:block;font-size:16px;font-weight:600;color:#fff}
+.who span{display:block;font-size:14px;color:#b7cbbf;margin-top:2px}
+.fbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:22px;font-size:13px;color:#b7cbbf}
+.fbar p{margin:0;max-width:760px}
+</style>
+<footer class="credits" id="foot">
+<div class="wrap">
+<div class="fhead">
+<div><p class="kick">Projeto</p><h2>Rota do Pescado</h2><p class="lede">Diagnóstico da cadeia do pescado em Goiás, no Rio de Janeiro e no Amapá</p></div>
+<p class="inst"><b>Instituto Federal de Goiás</b><br>Pró-Reitoria de Pesquisa e Pós-Graduação</p>
+</div>
+<dl class="roles">
+<div class="role"><dt>Gestão institucional</dt><dd>
+<div class="who"><b>Lorena Pereira de Souza Rosa</b><span>Pró-Reitora de Pesquisa e Pós-Graduação</span></div>
+<div class="who"><b>Lorenna Silva Oliveira Costa</b><span>Gestora</span></div>
+</dd></div>
+<div class="role"><dt>Coordenação do projeto</dt><dd>
+<div class="who"><b>Francyelli Andrade</b><span>Coordenadora</span></div>
+</dd></div>
+<div class="role"><dt>Desenvolvimento</dt><dd>
+<div class="who"><b>Ricardo da Silva Santos</b><span>Análise de dados e desenvolvimento</span></div>
+<div class="who"><b>Thiago A. Mendes</b><span>Análise de dados e desenvolvimento</span></div>
+</dd></div>
+<div class="role"><dt>Levantamento normativo<br>Equipe C</dt><dd>
+<div class="who"><b>Leonardo Magalhães de Castro</b><span>Coordenação geral</span></div>
+<div class="who"><b>Felipe Ribeiro</b><span>Coordenação da frente municipal</span></div>
+<div class="who"><b>Vitória Menezes dos Anjos</b><span>Normas federais e internacionais</span></div>
+<div class="who"><b>Adriano R. V. de Sousa</b><span>Rio de Janeiro</span></div>
+<div class="who"><b>Márcia Rosa de Melo</b><span>Amapá</span></div>
+<div class="who"><b>Vilson Dalla Libera Jr.</b><span>Goiás</span></div>
+</dd></div>
+</dl>
+<div class="fbar">
+<p>Fonte: Matriz Normativa P1, Equipe C. As datas vêm da coluna “Data de publicação”; quando ela não traz o ano, o ano é tirado do número da norma.</p>
+<p>Projeto Rota do Pescado · 2026</p>
+</div>
+</div>
+</footer>
+
+<script src="js/norm.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ONDES = ['Federal','Internacional','Goiás','Rio de Janeiro','Amapá'];
+const ESFERAS = ['Federal','Estadual','Municipal','Internacional'];
+const ELOS = ['Captura','Aquicultura','Beneficiamento','Transporte','Comercialização','Sem elo'];
+const SITS = ['Vigente','Vigente com alterações','Revogada','A confirmar','Referência (não é norma)','Retirada da matriz'];
+const cls = o => 'c-' + o.split(' ')[0];
+const TOUCH = (() => { try { return matchMedia('(pointer:coarse),(max-width:700px)').matches; } catch(e){ return false; } })();
+let YEARS = [], LANEG = {};
+const LCV = { 'Federal':'fed', 'Internacional':'int', 'Goiás':'go', 'Rio de Janeiro':'rj', 'Amapá':'ap' };
+setTimeout(() => { const l = document.getElementById('lanes'); if (l) l.classList.remove('intro'); }, 1600);
+const TIP = TOUCH ? 'Cada faixa é um lugar; quanto mais funda a barra, mais normas naquele ano. Toque numa barra para ver as normas daquele lugar e ano, ou no nome da faixa para ver o lugar inteiro.' : 'Cada faixa é um lugar; quanto mais funda a barra, mais normas naquele ano. Clique num ano para ver só as normas dele, ou no nome da faixa para filtrar o lugar.';
+const sitCls = s => 's-' + s.split(' ')[0].replace(/[()]/g,'') + (s === 'Vigente com alterações' ? ' com' : '');
+const DEFAULT_ID = '1_y5mez89UVYHi1EkSXGtqCaw4_ZsLY-g';
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+
+let data = [], byId = {};
+const f = { q:'', onde:new Set(), esfera:new Set(), elo:new Set(), sit:new Set(), att:new Set(), ano:null, ordem:'desc' };
+const ATT = ['Com alerta normativo','Com pendência aberta','Citada por outras normas'];
+const attOk = (r,v) => v===ATT[0] ? r.alertas.length>0 : v===ATT[1] ? r.pends.length>0 : r.citadaPor.length>0;
+let source = { kind:'snapshot', label:'' };
+
+function setSource(state, html){ $('#srcdot').className = 'dot st-' + state; $('#srctxt').innerHTML = html; }
+
+function match(r, skip){
+  const sk = [].concat(skip || []);
+  if (f.q){ const t = (r.id+' '+r.titulo+' '+r.numero+' '+r.orgao+' '+r.tema+' '+r.tipo+' '+r.mun).toLowerCase(); if (!f.q.split(/\s+/).every(w => t.includes(w))) return false; }
+  if (!sk.includes('onde') && f.onde.size && !f.onde.has(r.onde)) return false;
+  if (!sk.includes('esfera') && f.esfera.size && !f.esfera.has(r.esfera)) return false;
+  if (!sk.includes('elo') && f.elo.size){ const e = r.elos.length ? r.elos : ['Sem elo']; if (!e.some(x => f.elo.has(x))) return false; }
+  if (!sk.includes('sit') && f.sit.size && !f.sit.has(r.situacao)) return false;
+  if (!sk.includes('att') && f.att.size && ![...f.att].every(v => attOk(r,v))) return false;
+  if (!sk.includes('ano') && f.ano!=null && r.ano!==f.ano) return false;
+  return true;
+}
+
+function chips(id, key, values, countFn){
+  $(id).innerHTML = values.map(v => {
+    const n = data.filter(r => match(r, key) && countFn(r, v)).length;
+    return `<button type="button" class="chip" data-k="${key}" data-v="${esc(v)}" aria-pressed="${f[key].has(v)}">${esc(v)}<small>${n}</small></button>`;
+  }).join('');
+}
+
+function drawChart(rows){
+  const all = data.filter(r => r.ano);
+  if (!all.length){ $('#lanes').innerHTML=''; $('#axis').innerHTML=''; return; }
+  const y0 = Math.min(...all.map(r=>r.ano)), y1 = Math.max(new Date().getFullYear(), ...all.map(r=>r.ano));
+  const years = []; for (let y=y0; y<=y1; y++) years.push(y);
+  const g = {}; ONDES.forEach(o => g[o] = {});
+  rows.forEach(r => { if (r.ano) g[r.onde][r.ano] = (g[r.onde][r.ano]||0) + 1; });
+  const max = Math.max(1, ...ONDES.flatMap(o => Object.values(g[o])));
+  YEARS = years; LANEG = g;
+  $('#lanes').innerHTML = ONDES.map(o => {
+    const tot = Object.values(g[o]).reduce((a,b)=>a+b,0);
+    const off = f.onde.size && !f.onde.has(o);
+    const cells = years.map(y => { const n = g[o][y]||0; const t = `${o}, ${y}: ${n} norma${n===1?'':'s'}`;
+      return `<span class="cell${f.ano===y && (!f.onde.size || f.onde.has(o))?' sel':''}" data-y="${y}" title="${esc(t)}">${n?`<i style="height:${Math.max(8, n/max*100).toFixed(1)}%"></i>`:''}</span>`; }).join('');
+    const pick = f.ano!=null && !off;
+    return `<div class="lane${off?' off':''}${pick?' pick':''}" style="--lc:var(--${LCV[o]})"><button type="button" class="lname" data-k="onde" data-v="${esc(o)}" aria-pressed="${f.onde.has(o)}"><span class="dot ${cls(o)}"></span>${esc(o)}<small>${tot} com data</small></button><div class="track" data-o="${esc(o)}" role="img" aria-label="${esc(o)}: ${tot} normas com data">${cells}</div></div>`;
+  }).join('');
+  const step = (y1-y0) > 50 ? 10 : 5, first = Math.ceil(y0/step)*step;
+  let ax = ''; for (let y=first; y<=y1; y+=step){ ax += `<span style="left:${((y-y0+.5)/years.length*100).toFixed(2)}%">${y}</span>`; }
+  $('#axis').innerHTML = ax;
+  const sel = $('#anoSel'), cur = f.ano==null ? '' : String(f.ano);
+  if (sel.options.length !== years.length + 1){ sel.innerHTML = '<option value="">Todos os anos</option>' + years.slice().reverse().map(y => `<option value="${y}">${y}</option>`).join(''); }
+  sel.value = cur;
+}
+
+function render(){
+  const rows = data.filter(r => match(r));
+  chips('#f-onde','onde',ONDES,(r,v)=>r.onde===v);
+  chips('#f-esfera','esfera',ESFERAS,(r,v)=>r.esfera===v);
+  chips('#f-elo','elo',ELOS,(r,v)=> v==='Sem elo' ? !r.elos.length : r.elos.includes(v));
+  chips('#f-sit','sit',SITS,(r,v)=>r.situacao===v);
+  chips('#f-att','att',ATT,attOk);
+  const nf = ['onde','esfera','elo','sit','att'].reduce((a,k)=>a+f[k].size,0) + (f.ano!=null?1:0);
+  $('#fcount').textContent = nf ? String(nf) : '';
+  drawChart(data.filter(r => match(r,['ano','onde'])));
+  $('#tip').textContent = f.ano!=null ? (TOUCH ? `Mostrando ${f.onde.size===1 ? [...f.onde][0] + ' em ' : ''}${f.ano}. Toque de novo na barra para voltar a todos.` : `Mostrando só ${f.ano}. Clique de novo no ano para voltar a todos.`) : TIP;
+
+  const vig = rows.filter(r => r.situacao.startsWith('Vigente')).length;
+  const rev = rows.filter(r => r.situacao==='Revogada').length;
+  const semd = rows.filter(r => !r.ano).length;
+  const rec = rows.filter(r => r.ano >= 2020).length;
+  $('#figs').innerHTML = [
+    ['key', rows.length, rows.length===data.length ? 'normas na matriz' : `de ${data.length} normas, com os filtros`],
+    ['', vig, 'vigentes (com ou sem alterações)'],
+    ['', rec, 'publicadas de 2020 para cá'],
+    ['', rev, 'revogadas'],
+    ['', semd, 'sem data identificada']
+  ].map(([k,n,t]) => `<div class="fig ${k}"><b>${n}</b><span>${esc(t)}</span></div>`).join('');
+
+  const dated = rows.filter(r=>r.ano);
+  if (dated.length && f.ano == null){
+    const per = {}; dated.forEach(r => { const d = Math.floor(r.ano/10)*10; per[d]=(per[d]||0)+1; });
+    const topDec = Object.entries(per).sort((a,b)=>b[1]-a[1])[0];
+    const pct = Math.round(rec/dated.length*100);
+    $('#finding').textContent = `${pct}% das normas com data foram publicadas de 2020 para cá; a década com mais normas é a de ${topDec[0]}, com ${topDec[1]}.`;
+  } else $('#finding').textContent = '';
+
+  const ord = f.ordem==='desc' ? -1 : 1;
+  const sorted = rows.slice().sort((a,b) => (a.dataOrd==null) - (b.dataOrd==null) || ord*((a.dataOrd||0)-(b.dataOrd||0)) || a.id.localeCompare(b.id));
+  let html = '', cur;
+  const groups = {}; sorted.forEach(r => { const k = r.ano ?? 'Sem data'; (groups[k] ||= []).push(r); });
+  if (!sorted.length) html = '<p class="empty">Nenhuma norma com esses filtros.</p>';
+  sorted.forEach(r => {
+    const k = r.ano ?? 'Sem data';
+    if (k !== cur){ if (cur !== undefined) html += '</div></section>'; cur = k; const n = groups[k].length; html += `<section class="ygrp"><h2 class="yr">${esc(k)}<small>${n} norma${n===1?'':'s'}</small></h2><div>`; }
+    html += item(r);
+  });
+  if (cur !== undefined) html += '</div></section>';
+  $('#list').innerHTML = html;
+}
+
+function item(r){
+  const link = /^https?:\/\//.test(r.link) ? `<a class="olink" href="${esc(r.link)}" target="_blank" rel="noopener">Texto oficial ↗</a>` : '';
+  const where = r.mun ? `${r.mun} (${r.onde === 'Goiás' ? 'GO' : 'RJ'})` : r.onde;
+  const det = [
+    ['Resumo do requisito', r.resumo], ['Tema', r.tema], ['Situação, como está na planilha', r.situacaoTxt],
+    ['Aplicabilidade', r.aplic], ['Criticidade', r.criticidade], ['Relação com BPF/APPCC', r.bpf],
+    ['Motivo da retirada', r.motivo], ['Observações', r.obs]
+  ].filter(x => x[1]);
+  const rel = (lab, ids) => ids.length ? `<dt>${lab}</dt><dd><div class="rels">${ids.map(i=>`<button type="button" class="rel" data-id="${esc(i)}" title="${esc((byId[i]||{}).titulo||'')}">${esc(i)}</button>`).join('')}</div></dd>` : '';
+  const al = r.alertas.map(a => `<div class="box"><b>${esc(a.cod)} · ${esc(a.tipo)}</b> <span class="tag">${esc(a.status)}</span><p>${esc(a.desc)}</p>${a.impacto && a.impacto!=='—' ? `<p>Impacto: ${esc(a.impacto)}</p>` : ''}</div>`).join('');
+  const pe = r.pends.map(a => `<div class="box"><b>${esc(a.cod)}</b> <span class="tag">${esc(a.status)}</span>${a.crit?` <span class="tag">Criticidade ${esc(a.crit)}</span>`:''}<p>${esc(a.desc)}</p>${a.decisao?`<p>Andamento: ${esc(a.decisao)}</p>`:''}${a.resp||a.prazo?`<p>${esc([a.resp, a.prazo?'prazo '+a.prazo.split('-').reverse().join('/'):''].filter(Boolean).join(' · '))}</p>`:''}</div>`).join('');
+  const extra = (al ? `<dt>Alertas normativos</dt><dd>${al}</dd>` : '') + (pe ? `<dt>Pendências abertas</dt><dd>${pe}</dd>` : '') + rel('Menciona', r.cita) + rel('É mencionada por', r.citadaPor);
+  const open = det.length || extra;
+  return `<article class="item" id="n-${esc(r.id)}">
+<div class="meta"><span class="idc">${esc(r.id)}</span><br>${esc(r.dataFmt || 'sem data')}${r.dataP==='ano (do número)'?'<br><span title="ano tirado do número da norma">ano do número</span>':''}</div>
+<div><h3>${esc(r.titulo || '(sem título)')}</h3>
+<div class="line2">${esc([r.tipo, r.numero].filter(Boolean).join(' · '))}${r.orgao ? ' — ' + esc(r.orgao) : ''}</div>
+<div class="tags">${r.alertas.length?`<span class="tag b-al">Alerta</span>`:''}${r.pends.length?`<span class="tag b-pe">Pendência</span>`:''}<span class="tag"><span class="dot ${cls(r.onde)}"></span>${esc(where)}</span><span class="tag">${esc(r.esfera)}</span><span class="tag sit ${sitCls(r.situacao)}">${esc(r.situacao)}</span>${r.elos.map(e=>`<span class="tag">${esc(e)}</span>`).join('')}${link}</div>
+${open ? `<details><summary>Detalhes${r.cita.length+r.citadaPor.length ? ` · ${r.cita.length+r.citadaPor.length} norma${r.cita.length+r.citadaPor.length===1?'':'s'} relacionada${r.cita.length+r.citadaPor.length===1?'':'s'}`:''}</summary><dl>${extra}${det.map(([k,v])=>`<dt>${esc(k)}</dt><dd><p>${esc(v)}</p></dd>`).join('')}</dl></details>` : ''}
+</div></article>`;
+}
+
+function load(book, src){
+  const n = Norm.attach(Norm.normalize(book.base), book.alerts, book.pends);
+  if (!n.length) throw new Error('A planilha não tem a aba BASE_P1 com a coluna ID.');
+  data = n; source = src; byId = Object.fromEntries(n.map(r => [r.id, r]));
+  render();
+}
+
+function rowsFromWorkbook(buf){
+  const wb = XLSX.read(buf, { type:'array', cellDates:true });
+  const name = wb.SheetNames.find(s => s.trim().toUpperCase()==='BASE_P1') || wb.SheetNames.find(s => { const h = XLSX.utils.sheet_to_json(wb.Sheets[s], {header:1, range:0})[0]||[]; return h.includes('ID') && h.includes('Título oficial'); });
+  if (!name) throw new Error('Não encontrei a aba BASE_P1 na planilha.');
+  const sh = n => { const k = wb.SheetNames.find(s => s.trim().toUpperCase()===n); return k ? XLSX.utils.sheet_to_json(wb.Sheets[k], { defval:null, raw:true }) : []; };
+  return { base: XLSX.utils.sheet_to_json(wb.Sheets[name], { defval:null, raw:true }), alerts: sh('ALERTAS_NORMATIVOS'), pends: sh('PENDENCIAS') };
+}
+
+const fmtDT = d => d.toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+
+/* filtros */
+document.addEventListener('click', e => {
+  const c = e.target.closest('.chip');
+  if (c){ const s = f[c.dataset.k], v = c.dataset.v; s.has(v) ? s.delete(v) : s.add(v); render(); return; }
+  const ln = e.target.closest('.lname');
+  if (ln){ const v = ln.dataset.v; f.onde.has(v) ? f.onde.delete(v) : f.onde.add(v); render(); return; }
+  const tr = e.target.closest('.track');
+  if (tr && TOUCH){
+    const box = tr.getBoundingClientRect(), o = tr.dataset.o, g = LANEG[o] || {};
+    const i = Math.floor((e.clientX - box.left) / box.width * YEARS.length);
+    let y = null;
+    for (let d = 0; d <= 3 && y == null; d++) for (const j of [i - d, i + d]) if (YEARS[j] != null && g[YEARS[j]]) { y = YEARS[j]; break; }
+    if (y == null) return;
+    if (f.ano === y && f.onde.size === 1 && f.onde.has(o)) { f.ano = null; f.onde.clear(); }
+    else { f.ano = y; f.onde.clear(); f.onde.add(o); }
+    render(); return;
+  }
+  const b = e.target.closest('.cell');
+  if (b && !TOUCH){ const y = +b.dataset.y; f.ano = f.ano===y ? null : y; render(); return; }
+  const rl = e.target.closest('.rel');
+  if (rl) goTo(rl.dataset.id);
+});
+try { if (matchMedia('(max-width:700px)').matches) $('#fbox').open = false; } catch(e){}
+$('#anoSel').addEventListener('change', e => { f.ano = e.target.value ? +e.target.value : null; render(); });
+function goTo(id){
+  let el = document.getElementById('n-' + id);
+  if (!el){ f.q=''; $('#q').value=''; ['onde','esfera','elo','sit','att'].forEach(k=>f[k].clear()); f.ano=null; render(); el = document.getElementById('n-' + id); }
+  if (!el) return;
+  el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start' });
+  const d = el.querySelector('details'); if (d) d.open = true;
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { f.q = e.target.value.trim().toLowerCase(); render(); }, 150); });
+$('#ordem').addEventListener('change', e => { f.ordem = e.target.value; render(); });
+$('#limpar').addEventListener('click', () => { f.q=''; $('#q').value=''; ['onde','esfera','elo','sit','att'].forEach(k=>f[k].clear()); f.ano=null; render(); });
+
+/* upload */
+async function fromFile(file){
+  try {
+    setSource('wait', 'Lendo a planilha…');
+    const rows = rowsFromWorkbook(new Uint8Array(await file.arrayBuffer()));
+    load(rows, { kind:'file' });
+    setSource('ok', `Dados do arquivo <b>${esc(file.name)}</b>, carregado agora (${fmtDT(new Date())}). Só neste navegador.`);
+  } catch(err){ setSource('err', esc('Não consegui ler o arquivo: ' + err.message)); }
+}
+$('#fileIn').addEventListener('change', e => { const fl = e.target.files[0]; if (fl) fromFile(fl); e.target.value=''; });
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop', e => { e.preventDefault(); const fl = e.dataTransfer.files[0]; if (fl) fromFile(fl); });
+
+/* fonte no Drive */
+const parseId = t => { t = String(t||'').trim(); const m = t.match(/\/d\/([A-Za-z0-9_-]{10,})/) || t.match(/[?&]id=([A-Za-z0-9_-]{10,})/) || t.match(/^([A-Za-z0-9_-]{10,})$/); return m ? m[1] : null; };
+let fileId = parseId(store.get('pescado.driveId')) || DEFAULT_ID;
+$('#fid').value = fileId;
+$('#btnCfg').addEventListener('click', () => { const c = $('#cfg'); c.hidden = !c.hidden; $('#btnCfg').setAttribute('aria-expanded', String(!c.hidden)); });
+$('#fidSave').addEventListener('click', () => { const id = parseId($('#fid').value); if (!id){ $('#fidMsg').textContent = 'Cole o link do arquivo no Drive ou só o ID.'; return; } $('#fidMsg').textContent=''; fileId = id; store.set('pescado.driveId', id); startDrive(false); });
+$('#fid').addEventListener('input', () => { $('#fidMsg').textContent=''; });
+
+function findB64(o, depth=0){
+  if (depth > 6 || o == null) return null;
+  if (typeof o === 'string') return o.length > 200 && /^[A-Za-z0-9+/=\s_-]+$/.test(o.slice(0,400)) ? o : null;
+  if (typeof o !== 'object') return null;
+  let best = null;
+  for (const v of Object.values(o)){ const s = findB64(v, depth+1); if (s && (!best || s.length > best.length)) best = s; }
+  return best;
+}
+function b64bytes(s){ s = s.replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/'); const bin = atob(s); const u = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return u; }
+
+let mcp = null, unwatch = null, modTxt = '', mcpState = 'pending';
+async function meta(){
+  try {
+    const res = await mcp.callTool('Google Drive', 'get_file_metadata', { fileId, excludeContentSnippets:true });
+    const p = res && res.payload || {};
+    const t = p.modifiedTime || (p.file && p.file.modifiedTime);
+    const who = p.lastModifyingUserName || (p.file && p.file.lastModifyingUserName);
+    const name = p.title || p.name || (p.file && (p.title || p.name));
+    modTxt = [name ? `<b>${esc(name)}</b>` : '', t ? `modificada em ${esc(fmtDT(new Date(t)))}` : '', who ? `por ${esc(who)}` : ''].filter(Boolean).join(', ');
+  } catch(e){ modTxt = ''; }
+}
+function onDrive(ev){
+  if (!ev) return;
+  if (ev.type === 'data'){
+    try {
+      const s = findB64(ev.result && ev.result.payload);
+      if (!s) throw new Error('o Drive não devolveu o conteúdo do arquivo');
+      load(rowsFromWorkbook(b64bytes(s)), { kind:'drive' });
+      const at = ev.result.cache && ev.result.cache.storedAt ? new Date(ev.result.cache.storedAt) : new Date();
+      setSource('ok', `Dados ao vivo do Google Drive${modTxt ? ': ' + modTxt : ''}. Lidos em ${esc(fmtDT(at))}.`);
+    } catch(err){ setSource('err', esc('Não consegui ler a planilha do Drive (' + err.message + '). Mostrando a cópia de 11/12/2026.')); }
+  } else if (ev.type === 'error'){
+    const code = ev.error && (ev.error.code || ev.error.message) || 'erro';
+    setSource('err', esc(`O Drive não respondeu (${code}). Mostrando a cópia de 11/12/2026. Você pode carregar o arquivo .xlsx.`));
+  }
+}
+async function startDrive(force){
+  if (!mcp){ setSource('err', 'O Google Drive não está disponível nesta visualização. Mostrando a cópia de 11/12/2026; carregue a planilha .xlsx para atualizar.'); return; }
+  setSource('wait', 'Buscando a planilha no Google Drive…');
+  if (!force){ try { if (typeof unwatch === 'function') unwatch(); else if (unwatch && unwatch.stop) unwatch.stop(); } catch(e){} }
+  await meta();
+  try {
+    if (force){ const res = await mcp.callTool('Google Drive', 'download_file_content', { fileId }); onDrive({ type:'data', result: { payload: res && res.payload } }); }
+    else unwatch = mcp.watchTool('Google Drive', 'download_file_content', { fileId }, onDrive, { refetchInterval: 30 * 60 * 1000 });
+  } catch(err){ setSource('err', esc('Não consegui pedir a planilha ao Drive (' + (err.code || err.message) + '). Mostrando a cópia de 11/12/2026.')); }
+}
+$('#btnDrive').addEventListener('click', () => startDrive(true));
+
+/* início: cópia local, depois o Drive */
+const getJ = u => fetch(u).then(r => r.ok ? r.json() : []).catch(() => []);
+Promise.all([fetch('data/normas/norms.json').then(r => r.json()), getJ('data/normas/alertas.json'), getJ('data/normas/pendencias.json')]).then(([base, alerts, pends]) => {
+  if (source.kind === 'snapshot'){ load({ base, alerts, pends }, { kind:'snapshot' }); if (mcpState === 'pending') setSource('wait', 'Mostrando a cópia de 11/12/2026 (planilha v1.0). Procurando a versão atual no Drive…'); else if (mcpState === 'none') setSource('wait', 'Mostrando a cópia de 11/12/2026 (planilha v1.0). Para atualizar, carregue a planilha .xlsx.'); }
+}).catch(() => setSource('err', 'Não consegui abrir a cópia dos dados.'));
+
+if (window.claude && claude.use){
+  claude.use('mcp').then(m => { mcp = m; mcpState = m ? 'on' : 'none'; if (m) startDrive(false); else if (source.kind==='snapshot') setSource('wait', 'Mostrando a cópia de 11/12/2026 (planilha v1.0). Para atualizar, carregue a planilha .xlsx.'); })
+    .catch(() => { mcpState = 'none'; setSource('wait', 'Mostrando a cópia de 11/12/2026 (planilha v1.0). Para atualizar, carregue a planilha .xlsx.'); });
+} else { mcpState = 'none'; $('#btnDrive').hidden = true; $('#btnCfg').hidden = true; }
+}
+</script>
+</body>
+</html>
