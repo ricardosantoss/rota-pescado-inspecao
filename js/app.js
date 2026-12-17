@@ -737,7 +737,7 @@ function desenharPlacas() {
       return `<div class="placa breve" aria-disabled="true">
       <span class="placa-topo"><span class="escudo">${e.uf}</span><span class="placa-nome">${esc(e.nome)}</span></span>
       <span class="placa-perfil">${esc(e.perfil ?? "")}</span>
-      <span class="placa-breve"><b>Em breve.</b> ${esc(e.em_breve ?? "")}</span>
+      <span class="placa-breve"><b>Em breve</b></span>
     </div>`;
     }
     const insp = n.sie == null ? `${n.sif} SIF; SIE a levantar` : `${n.sif} SIF e ${n.sie} SIE`;
