@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rota do Pescado | IFG</title>
-  <meta name="description" content="Projeto Rota do Pescado (IFG): mapa do acesso à inspeção sanitária de pescado e explorador das normas da cadeia do pescado em Goiás, no Amapá e no Rio de Janeiro.">
+  <meta name="description" content="Projeto Rota do Pescado (IFG): mapa do acesso à inspeção sanitária de pescado em Goiás e explorador das normas da cadeia do pescado.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 32c10-14 30-16 42-6l8-6v24l-8-6C38 48 18 46 8 32z' fill='%2300613a'/%3E%3Ccircle cx='44' cy='30' r='3' fill='white'/%3E%3C/svg%3E">
   <script>
     // links antigos do mapa (rota-pescado-inspecao.vercel.app/#uf=...) seguem para a página do mapa
@@ -35,15 +35,15 @@
 
   <main class="entrada" aria-labelledby="inicio-titulo">
     <h2 id="inicio-titulo">O que você quer ver?</h2>
-    <p>Dois painéis abertos com os dados do projeto. Os dois cobrem os três estados.</p>
+    <p>Dois painéis abertos com os dados do projeto.</p>
     <div class="placas duas">
       <a class="placa" href="inspecao.html">
         <span class="placa-topo"><span class="escudo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 32c10-14 30-16 42-6l8-6v24l-8-6C38 48 18 46 8 32z" fill="currentColor"/><circle cx="44" cy="30" r="3" fill="#fff"/></svg></span><span class="placa-nome">Acesso à inspeção</span></span>
-        <span class="placa-perfil">Quanto tempo de estrada separa cada município de um estabelecimento de pescado com inspeção federal (SIF) ou estadual (SIE), com simulador de novas unidades.</span>
+        <span class="placa-perfil">Quanto tempo de estrada separa cada piscicultura goiana de um estabelecimento de pescado com inspeção federal (SIF) ou estadual (SIE), com simulador de novas unidades.</span>
         <dl class="placa-num">
-          <div><dt>Estados</dt><dd>Goiás, Amapá e Rio</dd></div>
-          <div><dt>Municípios no mapa</dt><dd id="n-mun">354</dd></div>
-          <div><dt>Inspeção nos estados</dt><dd id="n-insp">16 SIF e 41 SIE</dd></div>
+          <div><dt>Estado</dt><dd id="n-uf">Goiás</dd></div>
+          <div><dt>Municípios no mapa</dt><dd id="n-mun">246</dd></div>
+          <div><dt>Inspeção no estado</dt><dd id="n-insp">3 SIF e 31 SIE</dd></div>
         </dl>
       </a>
       <a class="placa" href="normas.html">
@@ -56,7 +56,7 @@
         </dl>
       </a>
     </div>
-    <p class="inicio-nota">O mapa usa dados públicos e é recalculado no seu navegador. A matriz de normas é um trabalho em andamento da Equipe C.</p>
+    <p class="inicio-nota">O mapa cobre Goiás; Amapá e Rio de Janeiro entram quando houver dado de pesca por município. O mapa usa dados públicos e é recalculado no seu navegador. A matriz de normas é um trabalho em andamento da Equipe C.</p>
   </main>
 
   <footer class="rodape">

@@ -754,7 +754,13 @@ async function iniciar() {
   desenharPlacas();
   iniciarMapa();
   ligarControles();
-  if (!temEstado || !ESTADOS.find((e) => e.uf === S.uf && e.ativo)) { mostrarEntrada(false); return; }
+  const ativos = ESTADOS.filter((e) => e.ativo);
+  // com um estado só, não há o que escolher: abre direto e esconde o "Trocar de estado"
+  $("#btn-trocar").hidden = ativos.length < 2;
+  if (!temEstado || !ativos.find((e) => e.uf === S.uf)) {
+    if (ativos.length === 1) { S.uf = ativos[0].uf; await abrirEstado(S.uf); return; }
+    mostrarEntrada(false); return;
+  }
   await abrirEstado(S.uf, { manterPeso: true });
   if (S.sel && D.porCod.has(S.sel)) { const m = D.porCod.get(S.sel); mapa.setView([m.lat, m.lon], 7); }
 }
