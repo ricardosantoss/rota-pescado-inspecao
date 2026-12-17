@@ -288,3 +288,10 @@ a.placa { text-decoration: none; }
   .topo:not(:has(.topo-acoes)) .marca { flex: 1 1 auto; min-width: 0; }
   .topo:not(:has(.topo-acoes)) .instituicao { border-left: 0; padding-left: 0; flex: none; }
 }
+
+/* estados que ainda não estão no mapa */
+.placa.breve { cursor: default; color: var(--primaria-escura); background: #fff; box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 8px #b8c7bd; }
+.placa.breve:hover { background: #fff; box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 8px #b8c7bd; }
+.placa.breve .escudo { background: #e3ebe5; color: var(--primaria-escura); }
+.placa.breve .placa-perfil { color: var(--suave); }
+.placa-breve { margin-top: auto; padding: 8px 10px; border-left: 5px solid var(--amarelo); background: #fff7df; color: var(--texto); font-size: 13.5px; line-height: 1.35; border-radius: 4px; }

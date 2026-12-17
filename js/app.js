@@ -2,7 +2,7 @@
 // Site estático: lê data/<UF>/*.json e faz todos os cálculos no navegador.
 
 // Os arquivos de data/ ficam 1 h no cache do navegador (vercel.json). Mude a versão a cada atualização de dados.
-const VERSAO_DADOS = "2026-12-17";
+const VERSAO_DADOS = "2026-12-17b";
 const comVersao = (u) => `${u}?v=${VERSAO_DADOS}`;
 const ESTADOS_URL = comVersao("data/estados.json");
 const CAPTURA_URL = comVersao("data/captura_mpa_2025.json");
@@ -731,8 +731,15 @@ function mostrarEntrada(focar = true) {
 
 function desenharPlacas() {
   const mil = (t) => (t >= 1000 ? `${fmt1.format(t / 1000)} mil t` : `${fmtInt.format(t)} t`);
-  $("#placas").innerHTML = ESTADOS.filter((e) => e.ativo).map((e) => {
+  $("#placas").innerHTML = ESTADOS.map((e) => {
     const n = e.numeros ?? {};
+    if (!e.ativo) {
+      return `<div class="placa breve" aria-disabled="true">
+      <span class="placa-topo"><span class="escudo">${e.uf}</span><span class="placa-nome">${esc(e.nome)}</span></span>
+      <span class="placa-perfil">${esc(e.perfil ?? "")}</span>
+      <span class="placa-breve"><b>Em breve.</b> ${esc(e.em_breve ?? "")}</span>
+    </div>`;
+    }
     const insp = n.sie == null ? `${n.sif} SIF; SIE a levantar` : `${n.sif} SIF e ${n.sie} SIE`;
     return `<button type="button" class="placa" data-uf="${e.uf}">
       <span class="placa-topo"><span class="escudo">${e.uf}</span><span class="placa-nome">${esc(e.nome)}</span></span>
@@ -758,12 +765,9 @@ async function iniciar() {
   iniciarMapa();
   ligarControles();
   const ativos = ESTADOS.filter((e) => e.ativo);
-  // com um estado só, não há o que escolher: abre direto e esconde o "Trocar de estado"
-  $("#btn-trocar").hidden = ativos.length < 2;
-  if (!temEstado || !ativos.find((e) => e.uf === S.uf)) {
-    if (ativos.length === 1) { S.uf = ativos[0].uf; await abrirEstado(S.uf); return; }
-    mostrarEntrada(false); return;
-  }
+  if (!temEstado) { mostrarEntrada(false); return; }
+  // link para um estado que ainda não está no mapa: abre o primeiro disponível
+  if (!ativos.find((e) => e.uf === S.uf)) { S.uf = ativos[0].uf; await abrirEstado(S.uf); return; }
   await abrirEstado(S.uf, { manterPeso: true });
   if (S.sel && D.porCod.has(S.sel)) { const m = D.porCod.get(S.sel); mapa.setView([m.lat, m.lon], 7); }
 }

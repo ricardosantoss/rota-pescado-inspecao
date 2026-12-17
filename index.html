@@ -41,7 +41,7 @@
         <span class="placa-topo"><span class="escudo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 32c10-14 30-16 42-6l8-6v24l-8-6C38 48 18 46 8 32z" fill="currentColor"/><circle cx="44" cy="30" r="3" fill="#fff"/></svg></span><span class="placa-nome">Acesso à inspeção</span></span>
         <span class="placa-perfil">Quanto tempo de estrada separa cada piscicultura goiana de um estabelecimento de pescado com inspeção federal (SIF) ou estadual (SIE), com simulador de novas unidades.</span>
         <dl class="placa-num">
-          <div><dt>Estado</dt><dd id="n-uf">Goiás</dd></div>
+          <div><dt>Estados</dt><dd id="n-uf">Goiás; AP e RJ em breve</dd></div>
           <div><dt>Municípios no mapa</dt><dd id="n-mun">246</dd></div>
           <div><dt>Inspeção no estado</dt><dd id="n-insp">3 SIF e 31 SIE</dd></div>
         </dl>
@@ -115,7 +115,7 @@
   <script>
   // números das placas, a partir dos mesmos arquivos que as páginas usam
   (async () => {
-    const j = (u) => fetch(`${u}?v=2026-12-17`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const j = (u) => fetch(`${u}?v=2026-12-17b`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     const fmt = new Intl.NumberFormat("pt-BR");
     const [base, alertas, pends] = await Promise.all([j("data/normas/norms.json"), j("data/normas/alertas.json"), j("data/normas/pendencias.json")]);
     if (base && window.Norm) {
