@@ -1,8 +1,11 @@
 // Rota do Pescado · Acesso à inspeção de pescado
 // Site estático: lê data/<UF>/*.json e faz todos os cálculos no navegador.
 
-const ESTADOS_URL = "data/estados.json";
-const CAPTURA_URL = "data/captura_mpa_2025.json";
+// Os arquivos de data/ ficam 1 h no cache do navegador (vercel.json). Mude a versão a cada atualização de dados.
+const VERSAO_DADOS = "2026-12-17";
+const comVersao = (u) => `${u}?v=${VERSAO_DADOS}`;
+const ESTADOS_URL = comVersao("data/estados.json");
+const CAPTURA_URL = comVersao("data/captura_mpa_2025.json");
 let CAP = null;       // pesca de captura do MPA por estado (contexto, fora do cálculo)
 let ESTADOS = [];     // lista de data/estados.json
 const OSRM_ROTA = "https://router.project-osrm.org/route/v1/driving/";
@@ -38,11 +41,11 @@ async function carregarEstado(uf) {
   $("#carregando").hidden = false;
   const base = `data/${uf}/`;
   const [meta, muns, est, mat, geo] = await Promise.all(
-    ["meta.json", "municipios.json", "estabelecimentos.json", "matriz.json", "municipios.geojson"].map((f) => fetch(base + f).then((r) => {
+    ["meta.json", "municipios.json", "estabelecimentos.json", "matriz.json", "municipios.geojson"].map((f) => fetch(comVersao(base + f)).then((r) => {
       if (!r.ok) throw new Error(`${f}: ${r.status}`);
       return r.json();
     })));
-  const esp = await fetch(base + "especies.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const esp = await fetch(comVersao(base + "especies.json")).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const N = mat.nos.length;
   const idx = new Map(mat.nos.map((c, i) => [c, i]));
   D = {

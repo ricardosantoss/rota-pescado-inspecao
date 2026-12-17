@@ -115,7 +115,7 @@
   <script>
   // números das placas, a partir dos mesmos arquivos que as páginas usam
   (async () => {
-    const j = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const j = (u) => fetch(`${u}?v=2026-12-17`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     const fmt = new Intl.NumberFormat("pt-BR");
     const [base, alertas, pends] = await Promise.all([j("data/normas/norms.json"), j("data/normas/alertas.json"), j("data/normas/pendencias.json")]);
     if (base && window.Norm) {

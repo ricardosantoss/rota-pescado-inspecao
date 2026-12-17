@@ -499,8 +499,9 @@ async function startDrive(force){
 $('#btnDrive').addEventListener('click', () => startDrive(true));
 
 /* início: cópia local, depois o Drive */
-const getJ = u => fetch(u).then(r => r.ok ? r.json() : []).catch(() => []);
-Promise.all([fetch('data/normas/norms.json').then(r => r.json()), getJ('data/normas/alertas.json'), getJ('data/normas/pendencias.json')]).then(([base, alerts, pends]) => {
+const V = '?v=2026-12-17'; // muda a cada atualização da planilha (cache de 1 h em data/)
+const getJ = u => fetch(u + V).then(r => r.ok ? r.json() : []).catch(() => []);
+Promise.all([fetch('data/normas/norms.json' + V).then(r => r.json()), getJ('data/normas/alertas.json'), getJ('data/normas/pendencias.json')]).then(([base, alerts, pends]) => {
   if (source.kind === 'snapshot'){ load({ base, alerts, pends }, { kind:'snapshot' }); if (mcpState === 'pending') setSource('wait', 'Mostrando a cópia de 11/12/2026 (planilha v1.0). Procurando a versão atual no Drive…'); else if (mcpState === 'none') setSource('wait', 'Mostrando a cópia de 11/12/2026 (planilha v1.0). Para atualizar, carregue a planilha .xlsx.'); }
 }).catch(() => setSource('err', 'Não consegui abrir a cópia dos dados.'));
 
