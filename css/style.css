@@ -264,3 +264,6 @@ body.na-entrada .layout, body.na-entrada .tabela-area, body.na-entrada #btn-troc
   .marca { flex: 1 1 auto; min-width: 0; }
   .topo-acoes, .instituicao { flex: none; }
 }
+
+.instituicao img { display: block; height: 56px; width: auto; }
+@media (max-width: 900px) { .instituicao img { height: 44px; } }
